@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Levoit India Official — Air Purifiers &amp; Curated Lineup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/lenis@1/dist/lenis.css" />
+  <style>
+    :root {
+      /* Exact Brand Palette: #84A7E3, White, Black */
+      --accent: #84A7E3;
+      --accent-hover: #6c93d6;
+      --accent-soft: #eef3fc;
+      --white: #FFFFFF;
+      --black: #111111;
+      --bg: #FFFFFF;
+      --surface: #F7F9FC;
+      --border: #E5E8EF;
+      --muted: #555555;
+
+      /* Layout Heights */
+      --promo-h: 38px;
+      --nav-h: 68px;
+      --footer-h: 46px;
+      --container-max: 1400px;
+      --container-pad: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--black);
+      line-height: 1.5;
+      overflow-x: hidden;
+      padding-bottom: var(--footer-h);
+    }
+
+    picture {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ================= STICKY TOP OFFER BAR ================= */
+    .top-offer-bar {
+      position: sticky;
+      top: 0;
+      z-index: 110;
+      height: var(--promo-h);
+      background: var(--accent);
+      color: var(--white);
+      border-bottom: 1px solid rgba(17, 17, 17, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 1.25rem;
+      font-size: 0.84rem;
+      font-weight: 600;
+      gap: 0.45rem;
+      text-align: center;
+    }
+
+    .top-offer-bar a {
+      color: var(--white);
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      white-space: nowrap;
+    }
+
+    .top-offer-bar a:hover {
+      color: var(--black);
+    }
+
+    /* ================= NAVBAR (Logo Left, Links Centered) ================= */
+    .navbar {
+      position: relative;
+      z-index: 100;
+      height: var(--nav-h);
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1440px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 1.75rem;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      justify-self: start;
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      height: 30px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      justify-self: center;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color 0.2s ease;
+      position: relative;
+      padding: 6px 0;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent);
+      transform: translateX(-50%);
+      transition: width 0.22s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--accent);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a:focus-visible::after {
+      width: 70%;
+    }
+
+    .nav-spacer {
+      width: 112px;
+      visibility: hidden;
+    }
+
+    /* ================= PAGE 1: HERO SECTION (IMAGE ONLY) ================= */
+    .hero {
+      width: 100%;
+      overflow: hidden;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      scroll-margin-top: var(--promo-h);
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    /* ================= SHARED CONTAINER ================= */
+    .bento-section,
+    .products-section {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      padding-left: var(--container-pad);
+      padding-right: var(--container-pad);
+    }
+
+    /* ================= PAGE 2: PRODUCT DISPLAY SECTION (2 Products) ================= */
+    .products-wrap {
+      width: 100%;
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .products-section {
+      padding-top: 52px;
+      padding-bottom: 56px;
+      scroll-margin-top: var(--promo-h);
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+      text-align: center;
+      color: var(--black);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    @keyframes cardFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .product-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      color: var(--black);
+      opacity: 0;
+      animation: cardFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation-delay: var(--delay, 0ms);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(17, 17, 17, 0.08);
+    }
+
+    .product-image {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: var(--white);
+      padding: 16px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.03);
+    }
+
+    .product-content {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .product-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--black);
+    }
+
+    .product-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    /* MRP + Strikethrough + Reduced Final Price */
+    .product-pricing {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .price-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+    }
+
+    .mrp-strike {
+      font-size: 0.98rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .price-final {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .product-actions {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+      border-radius: 6px;
+      border: 1px solid var(--black);
+      cursor: pointer;
+      transition: opacity 0.2s ease, background-color 0.2s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.9;
+    }
+
+    .btn-buy {
+      grid-column: span 2;
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--white);
+    }
+
+    .btn-buy:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-details {
+      background-color: var(--white);
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    .btn-demo {
+      background-color: var(--black);
+      color: var(--white);
+      border-color: var(--black);
+    }
+
+    /* ================= PAGE 3: BENTO SECTION ================= */
+    .bento-wrap {
+      width: 100%;
+      background-color: var(--white);
+    }
+
+    .bento-section {
+      padding-top: 32px;
+      padding-bottom: 52px;
+      display: grid;
+      gap: 20px;
+      scroll-margin-top: var(--promo-h);
+    }
+
+    .bento-hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      background-color: var(--black);
+      min-height: 460px;
+    }
+
+    .bento-sub-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .bento-item {
+      position: relative;
+      overflow: hidden;
+      border-radius: 12px;
+      background-color: var(--black);
+    }
+
+    .bento-sub {
+      aspect-ratio: 3 / 4;
+    }
+
+    .bento-hero img,
+    .bento-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .bento-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(17, 17, 17, 0.78), rgba(17, 17, 17, 0.12));
+      color: var(--white);
+      padding: 24px;
+      display: grid;
+      align-content: end;
+      gap: 6px;
+    }
+
+    .bento-overlay h1,
+    .bento-overlay h2 {
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .bento-overlay h1 {
+      font-size: clamp(1.9rem, 3.6vw, 2.9rem);
+    }
+
+    .bento-overlay h2 {
+      font-size: 1.1rem;
+    }
+
+    .bento-overlay p {
+      max-width: 520px;
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    /* ================= STICKY BOTTOM FOOTER ================= */
+    .sticky-footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 105;
+      height: var(--footer-h);
+      background: var(--accent);
+      border-top: 1px solid rgba(17, 17, 17, 0.12);
+      box-shadow: 0 -4px 18px rgba(17, 17, 17, 0.12);
+    }
+
+    .sticky-footer-inner {
+      max-width: 1440px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 1.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+
+    .sticky-footer-text {
+      color: var(--white);
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: calc(var(--footer-h) + 16px);
+      right: 20px;
+      background: var(--black);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 200;
+    }
+
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* ================= RESPONSIVE BREAKPOINTS ================= */
+    @media (max-width: 960px) {
+      .nav-inner {
+        grid-template-columns: auto 1fr;
+      }
+      .nav-links {
+        justify-self: center;
+        gap: 1.25rem;
+      }
+      .nav-spacer {
+        display: none;
+      }
+      .top-offer-bar { font-size: 0.78rem; }
+      .hero { height: auto; max-height: none; }
+      .hero-img { height: auto; aspect-ratio: 16 / 9; }
+      .bento-sub-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .sticky-footer-inner { padding: 0 1rem; }
+    }
+
+    @media (max-width: 640px) {
+      .bento-hero {
+        height: 70dvh;
+        min-height: 360px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-inner {
+        grid-template-columns: 1fr;
+        height: auto;
+        padding: 10px 1rem;
+        gap: 8px;
+      }
+      .brand {
+        justify-self: center;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+      }
+      .bento-sub-grid {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .bento-sub-grid .bento-sub {
+        flex: 0 0 calc(50% - 6px);
+        aspect-ratio: 4 / 5;
+      }
+
+      .bento-sub-grid .bento-overlay {
+        padding: 14px;
+      }
+
+      .bento-sub-grid .bento-overlay h2 {
+        font-size: 0.95rem;
+      }
+
+      .bento-sub-grid .bento-overlay p {
+        font-size: 0.78rem;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY OFFER BAR -->
+  <div class="top-offer-bar" role="region" aria-label="Special offers phone line">
+    <span>Want a Better Price? Just Call us or Visit our Store.</span>
+    <a href="tel:18003137163">1800-313-7163</a>
+  </div>
+
+  <!-- NAVBAR: Logo Left | Nav Links Centered -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <a href="#top" class="brand" aria-label="Levoit Home">
+        <img src="https://levoitindia.in/images/logo.png" alt="Levoit Logo" class="brand-logo" />
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#top">Home</a></li>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#bento">Portfolio</a></li>
+          <li><a href="#bento">Warranty</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-spacer" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <!-- PAGE 1: HERO SECTION (Responsive <picture>, Image Only) -->
+  <section class="hero" id="top">
+    <picture>
+      <source
+        media="(max-width: 640px)"
+        srcset="https://levoitindia.in/images/banner/Leviot_D%20copy.jpg?ver="
+      />
+      <img
+        src="https://levoitindia.in/images/banner/Leviot_D%20copy.jpg?ver="
+        alt="Levoit India Air Purifiers"
+        class="hero-img"
+      />
+    </picture>
+  </section>
+
+  <!-- PAGE 2: PRODUCT DISPLAY SECTION (2 Products, Responsive <picture>) -->
+  <div class="products-wrap">
+    <main id="products" class="products-section">
+      <h1 class="section-title">Featured Levoit Air Purifiers</h1>
+
+      <div class="product-grid">
+        <!-- Card 1: Levoit Core 300 -->
+        <article class="product-card" style="--delay: 40ms;">
+          <div class="product-image">
+            <picture>
+              <source
+                media="(max-width: 640px)"
+                srcset="https://m.media-amazon.com/images/I/71t-9BTIg9L._SL350_.jpg"
+              />
+              <img
+                src="https://m.media-amazon.com/images/I/71t-9BTIg9L._SL350_.jpg"
+                alt="Levoit Core 300 Air Purifier"
+                loading="lazy"
+              />
+            </picture>
+          </div>
+          <div class="product-content">
+            <h2 class="product-title">Levoit Core 300</h2>
+            <p class="product-desc">True HEPA 3-stage filtration air purifier designed for bedrooms and living spaces with quiet Sleep Mode and VortexAir technology.</p>
+            <div class="product-pricing">
+              <span class="price-label">MRP</span>
+              <span class="mrp-strike">₹13,990</span>
+              <span class="price-final">₹9,990</span>
+            </div>
+            <div class="product-actions">
+              <button class="btn btn-buy" onclick="addToCart('Levoit Core 300')">Buy Now</button>
+              <button class="btn btn-details" onclick="showToast('Viewing details for Levoit Core 300')">View Details</button>
+              <button class="btn btn-demo" onclick="showToast('Demo consultation booked for Levoit Core 300')">Book a Demo</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Levoit Core 300S -->
+        <article class="product-card" style="--delay: 90ms;">
+          <div class="product-image">
+            <picture>
+              <source
+                media="(max-width: 640px)"
+                srcset="https://m.media-amazon.com/images/I/61qe7hzT8SL._SL350_.jpg"
+              />
+              <img
+                src="https://m.media-amazon.com/images/I/61qe7hzT8SL._SL350_.jpg"
+                alt="Levoit Core 300S Smart Air Purifier"
+                loading="lazy"
+              />
+            </picture>
+          </div>
+          <div class="product-content">
+            <h2 class="product-title">Levoit Core 300S</h2>
+            <p class="product-desc">Smart Wi-Fi air purifier with real-time air quality sensor, Auto Mode, app control, and ultra-quiet 3-stage True HEPA filtration.</p>
+            <div class="product-pricing">
+              <span class="price-label">MRP</span>
+              <span class="mrp-strike">₹16,990</span>
+              <span class="price-final">₹12,990</span>
+            </div>
+            <div class="product-actions">
+              <button class="btn btn-buy" onclick="addToCart('Levoit Core 300S')">Buy Now</button>
+              <button class="btn btn-details" onclick="showToast('Viewing details for Levoit Core 300S')">View Details</button>
+              <button class="btn btn-demo" onclick="showToast('Demo consultation booked for Levoit Core 300S')">Book a Demo</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <!-- PAGE 3: BENTO / PORTFOLIO SECTION -->
+  <div class="bento-wrap">
+    <section id="bento" class="bento-section" aria-label="Levoit Portfolio">
+      <div class="bento-hero">
+        <picture>
+          <source
+            media="(max-width: 640px)"
+            srcset="https://levoitindia.in/images/products/levoit-300/03-Core-300.jpg"
+          />
+          <img
+            src="https://levoitindia.in/images/products/levoit-300/03-Core-300.jpg"
+            alt="Levoit Core 300 Pure Air Performance"
+          />
+        </picture>
+        <div class="bento-overlay">
+          <h1>Core 300 Air Purification</h1>
+          <p>3-stage True HEPA filtration built to capture dust, pollen, and everyday indoor pollutants while keeping your space calm and quiet.</p>
+        </div>
+      </div>
+
+      <div class="bento-sub-grid">
+        <div class="bento-item bento-sub">
+          <picture>
+            <source
+              media="(max-width: 640px)"
+              srcset="https://levoitindia.in/images/products/levoit-300/03-Core-300.jpg"
+            />
+            <img
+              src="https://levoitindia.in/images/products/levoit-300/03-Core-300.jpg"
+              alt="Levoit Core 300 Filtration"
+            />
+          </picture>
+          <div class="bento-overlay">
+            <h2>Core 300 Filtration</h2>
+            <p>Multi-stage True HEPA care for cleaner daily breathing.</p>
+          </div>
+        </div>
+
+        <div class="bento-item bento-sub">
+          <picture>
+            <source
+              media="(max-width: 640px)"
+              srcset="https://levoitindia.in/images/products/levoit-300/05-Core-300.jpg"
+            />
+            <img
+              src="https://levoitindia.in/images/products/levoit-300/05-Core-300.jpg"
+              alt="Levoit Core 300 VortexAir Design"
+            />
+          </picture>
+          <div class="bento-overlay">
+            <h2>Quiet VortexAir Flow</h2>
+            <p>360° air intake crafted for bedrooms and living rooms.</p>
+          </div>
+        </div>
+
+        <div class="bento-item bento-sub">
+          <picture>
+            <source
+              media="(max-width: 640px)"
+              srcset="https://levoitindia.in/images/products/levoit-core-mini/Core-Mini-02.jpg"
+            />
+            <img
+              src="https://levoitindia.in/images/products/levoit-core-mini/Core-Mini-02.jpg"
+              alt="Levoit Core Mini Compact Purifier"
+            />
+          </picture>
+          <div class="bento-overlay">
+            <h2>Core Mini Compact</h2>
+            <p>Space-saving personal purification for desks and nightstands.</p>
+          </div>
+        </div>
+
+        <div class="bento-item bento-sub">
+          <picture>
+            <source
+              media="(max-width: 640px)"
+              srcset="https://levoitindia.in/images/products/levoit-300/05-Core-300.jpg"
+            />
+            <img
+              src="https://levoitindia.in/images/products/levoit-300/05-Core-300.jpg"
+              alt="Visit Frootle Experience Store"
+            />
+          </picture>
+          <div class="bento-overlay">
+            <h2>Visit A Store</h2>
+            <p>Experience the Levoit range live at Frootle India showrooms.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- STICKY BOTTOM FOOTER -->
+  <footer class="sticky-footer" role="contentinfo">
+    <div class="sticky-footer-inner">
+      <span class="sticky-footer-text">Guaranteed Better Price: Call us on 1800-313-7163 or Visit our Store | &copy; Frootle India Pvt Ltd</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Lenis Smooth Scroll -->
+  <script src="https://unpkg.com/lenis@1/dist/lenis.min.js"></script>
+  <script>
+    let cartCount = 0;
+
+    function addToCart(model) {
+      cartCount += 1;
+      showToast(`Product successfully added to your shopping cart: ${model} (Items: ${cartCount})`);
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    const lenis = new Lenis({
+      duration: 1.15,
+      smoothWheel: true
+    });
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+  </script>
+</body>
+</html>
