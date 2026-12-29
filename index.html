@@ -419,57 +419,6 @@
     .spec-pill strong { display: block; font-size: 0.86rem; color: var(--black); margin-bottom: 2px; }
     .spec-pill span { display: block; font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
     .spotlight-actions { display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 10px; width: 100%; }
-    @media (min-width: 961px) {
-      .spotlight-card-reverse {
-        grid-template-columns: 1.15fr 1fr;
-        align-items: stretch;
-      }
-      .spotlight-card-reverse .spotlight-media {
-        grid-column: 2;
-        grid-row: 1;
-        height: 100%;
-        aspect-ratio: auto;
-      }
-      .spotlight-card-reverse .spotlight-media img {
-        object-fit: cover;
-        object-position: center;
-      }
-      .spotlight-card-reverse .spotlight-body {
-        grid-column: 1;
-        grid-row: 1;
-        min-height: 0;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 14px;
-        padding: 22px 26px;
-      }
-      .spotlight-card-reverse .spec-pills {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-        align-content: center;
-      }
-      .spotlight-card-reverse .spec-pill {
-        aspect-ratio: 1 / 1;
-        padding: 16px;
-        border-radius: 14px;
-        background: var(--off-white);
-        border: 1px solid var(--border);
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 6px;
-        min-width: 0;
-        overflow: hidden;
-      }
-    }
-    @media (min-width: 601px) and (max-width: 960px) {
-      .spotlight-card-reverse .spec-pill {
-        aspect-ratio: auto;
-        min-height: 120px;
-      }
-    }
 
     /* Comparison Table */
     #compare .comparison-grid { display: block; }
@@ -656,6 +605,162 @@
     .help-fab { width: 50px; height: 50px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.6); background: var(--blue); color: var(--white); box-shadow: 0 10px 24px rgba(17, 17, 17, 0.22); cursor: pointer; display: grid; place-items: center; position: relative; transition: transform 0.2s ease, background 0.2s ease; }
     .help-fab:hover { transform: scale(1.06); background: var(--black); }
     .help-dot { position: absolute; top: 2px; right: 2px; width: 11px; height: 11px; border-radius: 50%; background: #22C55E; border: 2px solid var(--white); }
+
+    /* Product Demo Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background: rgba(17, 24, 39, 0.56);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.24s ease, visibility 0s linear 0.24s;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 0.24s ease, visibility 0s;
+    }
+    .modal-card {
+      position: relative;
+      width: min(460px, calc(100vw - 32px));
+      max-height: calc(100dvh - 32px);
+      overflow-y: auto;
+      background: var(--white);
+      border-radius: 22px;
+      padding: 28px 26px 26px;
+      box-shadow: 0 24px 60px rgba(17, 17, 17, 0.28);
+      transform: translateY(14px) scale(0.96);
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-card { transform: translateY(0) scale(1); }
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 0;
+      background: #4B5563;
+      color: var(--white);
+      font-size: 1.2rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .modal-close:hover { background: var(--black); }
+    .modal-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-right: 40px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .modal-badge {
+      display: inline-flex;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: rgba(132, 167, 227, 0.18);
+      color: #2B539A;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .modal-product-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #2B539A;
+    }
+    #demoModalTitle { font-size: 1.45rem; font-weight: 700; letter-spacing: -0.02em; color: var(--black); }
+    .modal-subtitle { font-size: 0.88rem; color: var(--muted); line-height: 1.45; margin-top: 4px; margin-bottom: 18px; }
+    .demo-form { display: grid; gap: 14px; }
+    .demo-field-group { display: grid; gap: 6px; }
+    .demo-field-group label { font-size: 0.82rem; font-weight: 600; color: #1F2937; }
+    .demo-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border: 1px solid #D1D5DB;
+      border-radius: 10px;
+      background: var(--white);
+      font-size: 0.92rem;
+      color: var(--black);
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .demo-input:focus,
+    .demo-phone-wrap:focus-within {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(132, 167, 227, 0.28);
+    }
+    .demo-phone-wrap {
+      display: flex;
+      align-items: center;
+      height: 44px;
+      border: 1px solid #D1D5DB;
+      border-radius: 10px;
+      background: var(--white);
+      overflow: hidden;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .demo-phone-prefix {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      padding: 0 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #374151;
+      background: var(--off-white);
+      border-right: 1px solid #E5E7EB;
+      flex-shrink: 0;
+    }
+    .demo-phone-wrap input {
+      flex: 1;
+      min-width: 0;
+      height: 100%;
+      border: 0;
+      padding: 0 14px;
+      font-size: 0.92rem;
+      color: var(--black);
+      outline: none;
+      background: transparent;
+    }
+    .demo-submit-btn {
+      width: 100%;
+      height: 46px;
+      margin-top: 4px;
+      border: 0;
+      border-radius: 10px;
+      background: #2B5FD9;
+      color: var(--white);
+      font-size: 0.94rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+    .demo-submit-btn:hover { background: #1E4BB8; }
+    .demo-submit-btn:active { transform: translateY(1px); }
+    #demoMsg { display: none; }
 
     @media (max-width: 960px) {
       .nav-inner { grid-template-columns: auto 1fr; }
@@ -964,7 +1069,6 @@
       .spotlight-card-reverse .spotlight-media { aspect-ratio: 4 / 3; height: 100%; }
       .spotlight-body { padding: 20px; }
       .spec-pills, .spotlight-actions { grid-template-columns: 1fr; }
-      .spotlight-card-reverse .spec-pill { aspect-ratio: auto; }
       .why-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
       .why-card { padding: 12px; gap: 8px; }
       .why-card.span-2 { grid-column: span 1; }
@@ -979,10 +1083,11 @@
       .sticky-footer { font-size: 0.78rem; padding: 9px 10px; }
       .help-widget { right: 14px; bottom: 52px; }
       .enquiry-drawer { width: min(290px, calc(100vw - 28px)); }
+      .modal-card { padding: 24px 20px 20px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      #navLinks, #navLinks.open, .nav-backdrop, #compare .floating-product, #compare .airflow-glow {
+      #navLinks, #navLinks.open, .nav-backdrop, .modal-backdrop, .modal-card, #compare .floating-product, #compare .airflow-glow {
         transition: none !important;
         animation: none !important;
       }
@@ -1169,7 +1274,7 @@
               <button type="button" class="btn btn-primary open-enquiry" data-product="Core Mini" data-intent="Buy">Buy Now</button>
               <a href="#spotlight" class="btn btn-outline">View Details</a>
             </div>
-            <div class="demo-reveal"><button type="button" class="btn btn-demo open-enquiry" data-product="Core Mini" data-intent="Demo">Book a Demo</button></div>
+            <div class="demo-reveal"><button type="button" class="btn btn-demo" data-product="Core Mini" data-intent="Demo">Book a Demo</button></div>
           </div>
         </article>
 
@@ -1185,7 +1290,7 @@
               <button type="button" class="btn btn-primary open-enquiry" data-product="Core 300" data-intent="Buy">Buy Now</button>
               <a href="#spotlight" class="btn btn-outline">View Details</a>
             </div>
-            <div class="demo-reveal"><button type="button" class="btn btn-demo open-enquiry" data-product="Core 300" data-intent="Demo">Book a Demo</button></div>
+            <div class="demo-reveal"><button type="button" class="btn btn-demo" data-product="Core 300" data-intent="Demo">Book a Demo</button></div>
           </div>
         </article>
 
@@ -1201,7 +1306,7 @@
               <button type="button" class="btn btn-primary open-enquiry" data-product="Core 300S" data-intent="Buy">Buy Now</button>
               <a href="#compare" class="btn btn-outline">View Details</a>
             </div>
-            <div class="demo-reveal"><button type="button" class="btn btn-demo open-enquiry" data-product="Core 300S" data-intent="Demo">Book a Demo</button></div>
+            <div class="demo-reveal"><button type="button" class="btn btn-demo" data-product="Core 300S" data-intent="Demo">Book a Demo</button></div>
           </div>
         </article>
       </div>
@@ -1295,19 +1400,19 @@
             <div class="spec-pills">
               <div class="spec-pill">
                 <strong>360° VortexAir™ Intake</strong>
-                <span>Pulls stale air from every side</span>
+                <span>Draws stale air evenly from every side of the room</span>
               </div>
               <div class="spec-pill">
                 <strong>~24 dB QuietKEAP™</strong>
-                <span>Display-off Sleep Mode for quieter rest</span>
+                <span>Display-off Sleep Mode for uninterrupted rest</span>
               </div>
               <div class="spec-pill">
                 <strong>True HEPA + Carbon</strong>
-                <span>Captures PM2.5, pollen, smoke &amp; odors</span>
+                <span>Targets PM2.5, pollen, smoke, and cooking odors</span>
               </div>
               <div class="spec-pill">
                 <strong>Timer &amp; Child Lock</strong>
-                <span>Set a 2/4/8-hour timer with child lock</span>
+                <span>Set 2/4/8 hr auto-off with worry-free touch lock</span>
               </div>
             </div>
             <div class="spotlight-actions">
@@ -1473,6 +1578,54 @@
     </button>
   </div>
 
+  <div class="modal-backdrop" id="demoModal" aria-hidden="true" inert>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
+      <button type="button" class="modal-close" id="closeDemoModal" aria-label="Close modal">&times;</button>
+      <div class="modal-badge-row">
+        <span class="modal-product-tag" id="demoModalProductTag">CORE 300</span>
+      </div>
+      <h3 id="demoModalTitle">Book Your Product Demo</h3>
+      <p class="modal-subtitle">Experience live hands-on demonstration and expert consultation for your home.</p>
+      <form class="demo-form" id="demoForm">
+        <input type="hidden" name="product" id="demoProduct" value="" />
+        <div class="demo-field-group">
+          <label for="demoFullName">Full Name</label>
+          <input id="demoFullName" class="demo-input" type="text" name="fullName" placeholder="Enter your full name" required />
+        </div>
+        <div class="demo-field-group">
+          <label for="demoContact">Contact Number</label>
+          <div class="demo-phone-wrap">
+            <span class="demo-phone-prefix">+91</span>
+            <input id="demoContact" type="tel" name="contact" placeholder="9876543210" inputmode="numeric" pattern="[0-9]{10}" maxlength="10" required />
+          </div>
+        </div>
+        <div class="demo-field-group">
+          <label for="demoCity">City / Preferred Location</label>
+          <select id="demoCity" class="demo-input" name="city" required>
+            <option value="" disabled selected>Select Your City</option>
+            <option value="Mumbai">Mumbai</option>
+            <option value="Delhi NCR">Delhi NCR</option>
+            <option value="Bengaluru">Bengaluru</option>
+            <option value="Hyderabad">Hyderabad</option>
+            <option value="Chennai">Chennai</option>
+            <option value="Pune">Pune</option>
+            <option value="Kolkata">Kolkata</option>
+            <option value="Ahmedabad">Ahmedabad</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <button type="submit" class="demo-submit-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="16" rx="2" />
+            <path d="M16 3v4M8 3v4M3 11h18" />
+          </svg>
+          <span>Book My Demo</span>
+        </button>
+      </form>
+      <p id="demoMsg" class="enquiry-msg">Thanks! Our team will contact you shortly to schedule your demo.</p>
+    </div>
+  </div>
+
   <script>
     const drawer = document.getElementById("enquiryDrawer");
     const fab = document.getElementById("helpFab");
@@ -1488,8 +1641,16 @@
     const navClose = document.getElementById("navClose");
     const mobileNavQuery = window.matchMedia("(max-width: 768px)");
     const mobileBenefitsQuery = window.matchMedia("(max-width: 600px)");
+    const demoModal = document.getElementById("demoModal");
+    const closeDemoBtn = document.getElementById("closeDemoModal");
+    const demoForm = document.getElementById("demoForm");
+    const demoMsg = document.getElementById("demoMsg");
+    const demoProductInput = document.getElementById("demoProduct");
+    const demoProductTag = document.getElementById("demoModalProductTag");
+    const demoFullName = document.getElementById("demoFullName");
     let lastFocused = null;
     let lastNavFocused = null;
+    let lastDemoFocused = null;
 
     const closeNav = (restoreFocus = false) => {
       if (!menuToggle || !navLinks || !navLinks.classList.contains("open")) return;
@@ -1536,6 +1697,31 @@
       if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
     };
 
+    const openDemoModal = (triggerEl) => {
+      if (navLinks?.classList.contains("open")) closeNav(false);
+      if (drawer.classList.contains("open")) closeDrawer();
+      lastDemoFocused = triggerEl || document.activeElement;
+      const product = triggerEl?.dataset?.product || "";
+      demoForm.reset();
+      demoProductInput.value = product;
+      demoProductTag.textContent = product.toUpperCase();
+      demoForm.style.display = "grid";
+      demoMsg.style.display = "none";
+      demoModal.classList.add("open");
+      demoModal.removeAttribute("inert");
+      demoModal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("nav-open");
+      demoFullName.focus();
+    };
+
+    const closeDemoModal = () => {
+      demoModal.classList.remove("open");
+      demoModal.setAttribute("aria-hidden", "true");
+      demoModal.setAttribute("inert", "");
+      document.body.classList.remove("nav-open");
+      if (lastDemoFocused && typeof lastDemoFocused.focus === "function") lastDemoFocused.focus();
+    };
+
     fab.addEventListener("click", () => drawer.classList.contains("open") ? closeDrawer() : openDrawer(fab));
     document.querySelectorAll(".open-enquiry").forEach((el) => el.addEventListener("click", () => {
       if (el.closest(".nav-drawer-actions")) {
@@ -1545,16 +1731,30 @@
         openDrawer(el);
       }
     }));
+    document.querySelectorAll('.btn-demo[data-intent="Demo"]').forEach((button) => {
+      button.addEventListener("click", () => openDemoModal(button));
+    });
     closeBtn.addEventListener("click", closeDrawer);
+    closeDemoBtn.addEventListener("click", closeDemoModal);
+    demoModal.addEventListener("click", (e) => {
+      if (e.target === demoModal) closeDemoModal();
+    });
     navClose?.addEventListener("click", () => closeNav(true));
     navBackdrop?.addEventListener("click", () => closeNav(true));
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         if (navLinks?.classList.contains("open")) closeNav(true);
         else if (drawer.classList.contains("open")) closeDrawer();
+        else if (demoModal.classList.contains("open")) closeDemoModal();
       }
     });
     form.addEventListener("submit", (e) => { e.preventDefault(); form.reset(); form.style.display = "none"; msg.style.display = "block"; });
+    demoForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      demoForm.reset();
+      demoForm.style.display = "none";
+      demoMsg.style.display = "block";
+    });
 
     if (menuToggle && navLinks) {
       menuToggle.addEventListener("click", () => {
