@@ -11,6 +11,8 @@
   <link rel="dns-prefetch" href="https://levoitindia.in" />
   <link rel="preconnect" href="https://m.media-amazon.com" />
   <link rel="dns-prefetch" href="https://m.media-amazon.com" />
+  <link rel="preload" as="image" type="image/webp" href="images/hero-mob.webp" media="(max-width: 600px)" />
+  <link rel="preload" as="image" type="image/webp" href="images/heroo.webp" media="(min-width: 601px)" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <style>
@@ -635,7 +637,8 @@
     }
 
     .btn-primary {
-      background: var(--black);
+      background: #354662;
+      border-color: #354662;
       color: var(--white);
     }
 
@@ -2238,7 +2241,7 @@
 
     .help-fab:hover {
       transform: scale(1.06);
-      background: var(--black);
+      background: #354662;
     }
 
     .help-dot {
@@ -2323,7 +2326,7 @@
     }
 
     .modal-close:hover {
-      background: var(--black);
+      background: #354662;
     }
 
     .modal-badge-row {
@@ -3500,8 +3503,9 @@
   <section class="hero" id="top">
     <div class="hero-media">
       <picture class="responsive-picture">
-        <source media="(max-width: 600px)" srcset="images/hero-mob.png" />
-        <img src="images/heroo.png" alt="Levoit Air Purifier Banner" fetchpriority="high" decoding="sync" />
+        <source media="(max-width: 600px)" srcset="images/hero-mob.webp" width="900" height="1200" />
+        <img src="images/heroo.webp" alt="Levoit Air Purifier Banner" width="1920" height="599" fetchpriority="high"
+          decoding="sync" />
       </picture>
     </div>
   </section>
@@ -3541,7 +3545,8 @@
       <div class="bento-features">
         <article class="glass-card feature-card tall">
           <div class="bento-media">
-            <img src="images/build3.webp" alt="3-stage HEPA filtration technology" loading="lazy" decoding="async" />
+            <img src="images/build3.webp" alt="3-stage HEPA filtration technology" width="864" height="1152"
+              loading="lazy" decoding="async" />
           </div>
           <div class="card-overlay">
             <div class="feature-head">
@@ -3554,7 +3559,8 @@
         <div class="bento-right">
           <article class="glass-card feature-card">
             <div class="bento-media">
-              <img src="images/build2.webp" alt="Indoor air quality monitoring" loading="lazy" decoding="async" />
+              <img src="images/build2.webp" alt="Indoor air quality monitoring" width="1000" height="563" loading="lazy"
+                decoding="async" />
             </div>
             <div class="card-overlay">
               <div class="feature-head">
@@ -3566,7 +3572,8 @@
 
           <article class="glass-card feature-card">
             <div class="bento-media">
-              <img src="images/build1.webp" alt="Levoit QuietKEAP sleep filtration" loading="lazy" decoding="async" />
+              <img src="images/build1.webp" alt="Levoit QuietKEAP sleep filtration" width="1000" height="563"
+                loading="lazy" decoding="async" />
             </div>
             <div class="card-overlay">
               <div class="feature-head">
@@ -3581,7 +3588,8 @@
       <div class="bento-benefits" id="bentoBenefits">
         <div class="glass-card benefit-card">
           <div class="benefit-media">
-            <img src="images/build4.webp" alt="Allergen relief at home" loading="lazy" decoding="async" />
+            <img src="images/build4.webp" alt="Allergen relief at home" width="1000" height="750" loading="lazy"
+              decoding="async" />
           </div>
           <div class="card-overlay">
             <span class="benefit-stat">0.3 Microns</span>
@@ -3591,7 +3599,8 @@
 
         <div class="glass-card benefit-card">
           <div class="benefit-media">
-            <img src="images/build5.webp" alt="Pet-friendly air purification" loading="lazy" decoding="async" />
+            <img src="images/build5.webp" alt="Pet-friendly air purification" width="1000" height="750" loading="lazy"
+              decoding="async" />
           </div>
           <div class="card-overlay">
             <span class="benefit-stat">Pet Friendly</span>
@@ -3601,7 +3610,8 @@
 
         <div class="glass-card benefit-card">
           <div class="benefit-media">
-            <img src="images/build6.webp" alt="Home AQI and easy control" loading="lazy" decoding="async" />
+            <img src="images/build6.webp" alt="Home AQI and easy control" width="1000" height="750" loading="lazy"
+              decoding="async" />
           </div>
           <div class="card-overlay">
             <span class="benefit-stat">Plug &amp; Play</span>
@@ -3704,18 +3714,18 @@
       <p>Pre-filter, H13 True HEPA, and activated carbon engineered for Indian air.</p>
     </div>
     <picture class="responsive-picture">
-      <source media="(max-width: 600px)" srcset="images/features.png" />
-      <img src="images/Hepa.png" alt="3-Stage HEPA Filtration — Pre-Filter, H13 True HEPA, and Activated Carbon"
-        loading="lazy" decoding="async" />
+      <source media="(max-width: 600px)" srcset="images/features.webp" width="900" height="1200" />
+      <img src="images/hepa.webp" alt="3-Stage HEPA Filtration — Pre-Filter, H13 True HEPA, and Activated Carbon"
+        width="1576" height="608" loading="lazy" decoding="async" />
     </picture>
-    <div class="hepa-mobile-details" id="hepaMobileDetails" hidden>
+    <!-- <div class="hepa-mobile-details" id="hepaMobileDetails" hidden>
       <ol>
         <li><strong>1. Pre-Filter</strong><span>Dust &amp; hair</span></li>
         <li><strong>2. H13 HEPA</strong><span>99.97% PM2.5</span></li>
         <li><strong>3. Carbon</strong><span>Odors &amp; smog</span></li>
       </ol>
       <p class="hepa-mobile-badge">For Indian air</p>
-    </div>
+    </div> -->
   </section>
 
   <!-- Why Levoit -->
@@ -3774,8 +3784,8 @@
       </div>
       <div class="spotlight-stack">
         <article class="glass-card spotlight-card">
-          <div class="spotlight-media"><img src="images/core mini.png" alt="Levoit Core Mini filter technology"
-              loading="lazy" decoding="async" /></div>
+          <div class="spotlight-media"><img src="images/core-mini.webp" alt="Levoit Core Mini filter technology"
+              width="1000" height="1000" loading="lazy" decoding="async" /></div>
           <div class="spotlight-body">
             <div class="spotlight-copy">
               <span class="spotlight-kicker">Core Mini</span>
@@ -3809,8 +3819,8 @@
         </article>
 
         <article class="glass-card spotlight-card spotlight-card-reverse">
-          <div class="spotlight-media"><img src="images/core 300.webp" alt="Levoit Core 300 bedroom performance"
-              loading="lazy" decoding="async" /></div>
+          <div class="spotlight-media"><img src="images/core-300.webp" alt="Levoit Core 300 bedroom performance"
+              width="1000" height="1000" loading="lazy" decoding="async" /></div>
           <div class="spotlight-body">
             <div class="spotlight-copy">
               <span class="spotlight-kicker">Core 300</span>
@@ -3857,8 +3867,8 @@
         <div class="product-illustration-wrapper">
           <div class="floating-product">
             <span class="airflow-glow" aria-hidden="true"></span>
-            <img src="images/quick-comp.webp" alt="Levoit Core 300 Air Purifier" class="product-image" loading="lazy"
-              decoding="async" />
+            <img src="images/quick-comp.webp" alt="Levoit Core 300 Air Purifier" class="product-image" width="700"
+              height="700" loading="lazy" decoding="async" />
           </div>
         </div>
         <div class="comparison-table-wrapper">
@@ -3927,9 +3937,9 @@
     </div>
     <div class="about-media">
       <picture class="responsive-picture">
-        <source media="(max-width: 600px)" srcset="images/about-us-mob.webp" />
+        <source media="(max-width: 600px)" srcset="images/about-us-mob.webp" width="756" height="1344" />
         <img src="images/about-us.webp" alt="About Levoit — Global air-care innovation adapted for Indian homes"
-          loading="lazy" decoding="async" />
+          width="1344" height="538" loading="lazy" decoding="async" />
       </picture>
     </div>
   </section>
