@@ -1575,8 +1575,7 @@
       transition: border-color 0.25s ease;
     }
 
-    .faq-card:hover,
-    .faq-card:focus-within {
+    .faq-card.open {
       border-color: var(--blue);
     }
 
@@ -1594,6 +1593,7 @@
       align-items: center;
       gap: 12px;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .faq-q::after {
@@ -1610,14 +1610,26 @@
       transition: grid-template-rows 0.3s ease;
     }
 
-    .faq-card:hover .faq-collapse,
     .faq-card.open .faq-collapse {
       grid-template-rows: 1fr;
     }
 
-    .faq-card:hover .faq-q::after,
     .faq-card.open .faq-q::after {
       transform: rotate(45deg);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .faq-card:hover {
+        border-color: var(--blue);
+      }
+
+      .faq-card:hover .faq-collapse {
+        grid-template-rows: 1fr;
+      }
+
+      .faq-card:hover .faq-q::after {
+        transform: rotate(45deg);
+      }
     }
 
     .faq-inner {
@@ -3153,7 +3165,12 @@
         justify-content: center;
         cursor: pointer;
         flex-shrink: 0;
+        touch-action: manipulation;
         transition: opacity 0.2s ease, transform 0.15s ease, background 0.2s ease;
+      }
+
+      .swipe-arrow svg {
+        pointer-events: none;
       }
 
       .swipe-arrow:active {
@@ -3405,6 +3422,15 @@
 
       .modal-card.is-confirmed {
         padding: 32px 20px 22px;
+      }
+
+      input,
+      select,
+      textarea,
+      .field,
+      .demo-input,
+      .demo-phone-wrap input {
+        font-size: 16px;
       }
     }
 
@@ -4605,6 +4631,7 @@
       const items = Array.from(track.querySelectorAll(itemSelector));
       const dots = dotsContainer ? Array.from(dotsContainer.querySelectorAll(".dot")) : [];
       let currentIdx = 0;
+      let scrollLockTimer = null;
 
       const updateControls = (index) => {
         currentIdx = Math.max(0, Math.min(items.length - 1, index));
@@ -4620,19 +4647,38 @@
         const clamped = Math.max(0, Math.min(items.length - 1, index));
         const target = items[clamped];
         if (!target) return;
-        target.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        const targetLeft = Math.max(0, Math.min(maxScroll, target.offsetLeft - track.offsetLeft));
+        clearTimeout(scrollLockTimer);
+        scrollLockTimer = setTimeout(() => { scrollLockTimer = null; }, 450);
         updateControls(clamped);
+        track.scrollTo({ left: targetLeft, behavior: "smooth" });
       };
 
-      dots.forEach((dot, i) => dot.addEventListener("click", () => goTo(i)));
-      prevBtn?.addEventListener("click", () => goTo(currentIdx - 1));
-      nextBtn?.addEventListener("click", () => goTo(currentIdx + 1));
+      dots.forEach((dot, i) => dot.addEventListener("click", (e) => {
+        e.preventDefault();
+        goTo(i);
+      }));
+      prevBtn?.addEventListener("click", (e) => {
+        e.preventDefault();
+        goTo(currentIdx - 1);
+      });
+      nextBtn?.addEventListener("click", (e) => {
+        e.preventDefault();
+        goTo(currentIdx + 1);
+      });
 
       track.addEventListener("scroll", () => {
-        const trackCenter = track.scrollLeft + track.offsetWidth / 2;
+        if (scrollLockTimer) return;
+        const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+        if (maxScroll > 1 && track.scrollLeft >= maxScroll - 2) {
+          updateControls(items.length - 1);
+          return;
+        }
+        const left = track.scrollLeft + track.offsetLeft;
         let activeIdx = 0, minDist = Infinity;
         items.forEach((card, i) => {
-          const dist = Math.abs(trackCenter - (card.offsetLeft + card.offsetWidth / 2));
+          const dist = Math.abs(card.offsetLeft - left);
           if (dist < minDist) { minDist = dist; activeIdx = i; }
         });
         updateControls(activeIdx);
