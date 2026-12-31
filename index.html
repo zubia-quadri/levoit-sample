@@ -26,6 +26,7 @@
       --glass: rgba(255, 255, 255, 0.82);
       --radius: 20px;
       --max-w: 1240px;
+      --sticky-h: 45px;
     }
 
     * {
@@ -44,7 +45,7 @@
       color: var(--black);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      padding-bottom: 48px;
+      padding-bottom: var(--sticky-h);
     }
 
     body.nav-open {
@@ -76,7 +77,8 @@
     }
 
     .section {
-      padding: 24px 0;
+      padding: 32px 0;
+      scroll-snap-align: start;
     }
 
     .section+.section {
@@ -84,32 +86,38 @@
     }
 
     .section-head {
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       text-align: center;
+      flex-shrink: 0;
     }
 
     .section-head h2 {
-      font-size: clamp(1.45rem, 2.2vw, 2rem);
+      font-size: clamp(1.25rem, 1.9vw, 1.65rem);
       font-weight: 700;
       letter-spacing: -0.02em;
-    }
-
-    .section-head p {
-      color: var(--muted);
-      margin-top: 3px;
-      font-size: 0.92rem;
+      line-height: 1.15;
     }
 
     /* Non-Sticky Top Strip */
     .top-bar {
       position: relative;
       width: 100%;
+      height: 42px;
       background: var(--blue);
       color: var(--white);
-      padding: 8px 16px;
+      padding: 4px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
       text-align: center;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
+      line-height: 1.25;
       font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      scroll-snap-align: start;
     }
 
     .top-bar a {
@@ -128,7 +136,7 @@
     .nav-inner {
       width: min(1400px, 96%);
       margin: 0 auto;
-      height: 70px;
+      height: 50px;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
@@ -142,7 +150,7 @@
     }
 
     .brand-logo {
-      height: 28px;
+      height: 22px;
       width: auto;
       object-fit: contain;
     }
@@ -216,22 +224,6 @@
       outline-offset: 2px;
     }
 
-    .account-dot {
-      position: absolute;
-      top: 7px;
-      right: 7px;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #2B5FD9;
-      border: 1.5px solid var(--white);
-      display: none;
-    }
-
-    .nav-icon-btn.is-signed-in .account-dot {
-      display: block;
-    }
-
     .cart-badge {
       position: absolute;
       top: 3px;
@@ -293,7 +285,7 @@
 
     /* Compact Stats Strip */
     .stats-strip {
-      padding: 20px 0;
+      padding: 6px 0 0;
       background: var(--off-white);
     }
 
@@ -305,7 +297,7 @@
 
     .stat-box {
       min-width: 0;
-      padding: 8px 14px;
+      padding: 4px 12px;
       text-align: center;
     }
 
@@ -314,19 +306,19 @@
     }
 
     .stat-val {
-      font-size: 1.45rem;
-      line-height: 1.2;
+      font-size: 1.25rem;
+      line-height: 1.15;
       font-weight: 700;
       color: var(--black);
       letter-spacing: -0.02em;
     }
 
     .stat-lbl {
-      font-size: 0.78rem;
-      line-height: 1.4;
+      font-size: 0.74rem;
+      line-height: 1.3;
       color: var(--muted);
       font-weight: 500;
-      margin-top: 4px;
+      margin-top: 2px;
     }
 
     .stat-lbl strong {
@@ -348,17 +340,21 @@
 
     /* Built for Indian Air */
     #features {
+      height: calc(100dvh - var(--sticky-h));
       min-height: 0;
-      padding: 20px 0 24px;
+      padding: 12px 0 12px;
       display: flex;
-      align-items: stretch;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
     }
 
     #features .container {
       width: min(var(--max-w), 92%);
+      height: 100%;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 10px;
     }
 
     #features .section-head {
@@ -367,11 +363,11 @@
     }
 
     .bento-features {
-      height: clamp(460px, 68dvh, 720px);
-      flex-shrink: 0;
+      flex: 1.8;
+      min-height: 0;
       display: grid;
       grid-template-columns: 1.05fr 1.15fr;
-      gap: 14px;
+      gap: 12px;
       align-items: stretch;
     }
 
@@ -379,16 +375,18 @@
       min-height: 0;
       display: grid;
       grid-template-rows: 1fr 1fr;
-      gap: 14px;
+      gap: 12px;
     }
 
     .bento-benefits {
+      flex: 0.8;
+      min-height: 0;
       display: flex;
-      gap: 14px;
+      gap: 12px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
       scroll-behavior: smooth;
-      padding-bottom: 6px;
+      padding-bottom: 4px;
       scrollbar-width: thin;
       scrollbar-color: rgba(17, 17, 17, 0.22) transparent;
     }
@@ -408,7 +406,7 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: 18px 20px;
+      padding: 16px 18px;
       border-radius: var(--radius);
       overflow: hidden;
       min-height: 0;
@@ -416,9 +414,9 @@
     }
 
     .benefit-card {
-      flex: 0 0 calc((100% - 28px) / 3);
-      min-width: 310px;
-      aspect-ratio: 16 / 10;
+      flex: 0 0 calc((100% - 24px) / 3);
+      min-width: 260px;
+      height: 100%;
       scroll-snap-align: start;
     }
 
@@ -516,18 +514,30 @@
     }
 
     /* Our Products */
+    #products {
+      min-height: calc(100dvh - var(--sticky-h));
+      padding: 28px 0 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    #products .section-head {
+      margin-bottom: 24px;
+    }
+
     .product-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: 22px;
       align-items: stretch;
     }
 
     .product-card {
-      padding: 14px;
+      padding: 20px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 14px;
       transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
@@ -537,13 +547,13 @@
     }
 
     .product-media {
-      height: clamp(210px, 34vh, 285px);
       width: 100%;
+      height: clamp(240px, 42dvh, 360px);
       border-radius: 12px;
       overflow: hidden;
       background: var(--white);
       border: 1px solid var(--border);
-      padding: 10px;
+      padding: 22px;
     }
 
     .product-media img {
@@ -664,7 +674,19 @@
       color: var(--white);
     }
 
-    .btn-primary.is-added {
+    .btn-demo.btn-primary {
+      background: #354662;
+      border-color: #354662;
+      color: var(--white);
+    }
+
+    .btn-demo.btn-primary:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: var(--black);
+    }
+
+    .add-to-cart.is-added {
       background: #2B5FD9;
       border-color: #2B5FD9;
       color: var(--white);
@@ -975,437 +997,22 @@
       color: #B91C1C;
     }
 
-    /* Glassmorphic Sign In / Sign Up Modal */
-    .auth-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 240;
-      display: grid;
-      place-items: center;
-      padding: 16px;
-      background:
-        radial-gradient(circle at 22% 24%, rgba(132, 167, 227, 0.24), transparent 46%),
-        radial-gradient(circle at 78% 76%, rgba(173, 204, 248, 0.24), transparent 48%),
-        rgba(17, 24, 39, 0.22);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.2s ease, visibility 0s linear 0.2s;
-    }
-
-    .auth-backdrop.open {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      transition: opacity 0.28s ease, visibility 0s;
-    }
-
-    .auth-modal-card {
-      position: relative;
-      width: min(430px, calc(100vw - 32px));
-      max-height: calc(100dvh - 32px);
-      overflow-y: auto;
-      background: rgba(255, 255, 255, 0.9);
-      backdrop-filter: blur(22px) saturate(150%);
-      -webkit-backdrop-filter: blur(22px) saturate(150%);
-      border: 1px solid rgba(255, 255, 255, 0.95);
-      border-radius: 22px;
-      padding: 28px 26px 22px;
-      box-shadow:
-        0 24px 60px rgba(30, 58, 110, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.98);
-      opacity: 0;
-      transform: translateY(22px) scale(0.95);
-      transition: transform 0.2s ease, opacity 0.18s ease;
-    }
-
-    .auth-backdrop.open .auth-modal-card {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
-    }
-
-    .auth-modal-card .auth-tabs,
-    .auth-modal-card .auth-head,
-    .auth-modal-card .auth-form,
-    .auth-modal-card .auth-account-view,
-    .auth-modal-card .auth-disclaimer {
-      opacity: 0;
-      transform: translateY(10px);
-      filter: blur(3px);
-      transition: none;
-    }
-
-    .auth-backdrop.open .auth-modal-card .auth-tabs,
-    .auth-backdrop.open .auth-modal-card .auth-head,
-    .auth-backdrop.open .auth-modal-card .auth-form,
-    .auth-backdrop.open .auth-modal-card .auth-account-view,
-    .auth-backdrop.open .auth-modal-card .auth-disclaimer {
-      opacity: 1;
-      transform: translateY(0);
-      filter: none;
-      transition:
-        opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.34s cubic-bezier(0.16, 1, 0.3, 1),
-        filter 0.34s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .auth-backdrop.open .auth-modal-card .auth-tabs {
-      transition-delay: 0.06s;
-    }
-
-    .auth-backdrop.open .auth-modal-card .auth-head {
-      transition-delay: 0.1s;
-    }
-
-    .auth-backdrop.open .auth-modal-card .auth-form,
-    .auth-backdrop.open .auth-modal-card .auth-account-view {
-      transition-delay: 0.14s;
-    }
-
-    .auth-backdrop.open .auth-modal-card .auth-disclaimer {
-      transition-delay: 0.18s;
-    }
-
-    @supports not (backdrop-filter: blur(1px)) {
-      .auth-modal-card {
-        background: rgba(255, 255, 255, 0.96);
-      }
-    }
-
-    .auth-close {
-      position: absolute;
-      top: 14px;
-      right: 14px;
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      border: 1px solid rgba(17, 24, 39, 0.08);
-      background: rgba(255, 255, 255, 0.75);
-      color: #374151;
-      font-size: 1.2rem;
-      line-height: 1;
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-
-    .auth-close:hover {
-      background: var(--white);
-      color: var(--black);
-    }
-
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      padding: 4px;
-      margin: 22px 0 18px;
-      border-radius: 12px;
-      background: rgba(235, 242, 253, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.86);
-    }
-
-    .auth-tab {
-      height: 36px;
-      border: 0;
-      border-radius: 9px;
-      background: transparent;
-      color: #4B5563;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .auth-tab[aria-selected="true"] {
-      background: rgba(255, 255, 255, 0.94);
-      color: var(--black);
-      box-shadow: 0 3px 10px rgba(30, 58, 110, 0.09);
-    }
-
-    .auth-head {
-      margin-bottom: 16px;
-    }
-
-    .auth-head h3 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--black);
-    }
-
-    .auth-head p {
-      margin-top: 3px;
-      font-size: 0.86rem;
-      color: #4B5563;
-      line-height: 1.42;
-    }
-
-    .auth-form {
-      display: grid;
-      gap: 12px;
-    }
-
-    .auth-form[hidden],
-    .auth-account-view[hidden],
-    #authFormsWrap[hidden] {
-      display: none;
-    }
-
-    .auth-field-group {
-      display: grid;
-      gap: 5px;
-    }
-
-    .auth-field-group label {
-      font-size: 0.8rem;
-      font-weight: 600;
-      color: #1F2937;
-    }
-
-    .auth-input {
-      width: 100%;
-      height: 42px;
-      padding: 0 13px;
-      border: 1px solid rgba(17, 24, 39, 0.11);
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.92);
-      font-size: 0.9rem;
-      color: var(--black);
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-    }
-
-    .auth-input:focus,
-    .auth-phone-wrap:focus-within,
-    .auth-pw-wrap:focus-within {
-      background: var(--white);
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(132, 167, 227, 0.32);
-    }
-
-    .auth-phone-wrap,
-    .auth-pw-wrap {
-      display: flex;
-      align-items: center;
-      height: 42px;
-      border: 1px solid rgba(17, 24, 39, 0.11);
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.92);
-      overflow: hidden;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-    }
-
-    .auth-phone-prefix {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      height: 100%;
-      padding: 0 11px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: #374151;
-      background: rgba(241, 245, 252, 0.85);
-      border-right: 1px solid rgba(17, 24, 39, 0.08);
-      flex-shrink: 0;
-    }
-
-    .auth-phone-wrap input,
-    .auth-pw-wrap input {
-      flex: 1;
-      min-width: 0;
-      height: 100%;
-      border: 0;
-      padding: 0 13px;
-      font-size: 0.9rem;
-      color: var(--black);
-      background: transparent;
-      outline: none;
-    }
-
-    .auth-pw-toggle {
-      width: 38px;
-      height: 100%;
-      border: 0;
-      background: transparent;
-      color: var(--muted);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .auth-pw-toggle:hover {
-      color: var(--black);
-    }
-
-    .auth-meta-row {
-      display: flex;
-      justify-content: flex-end;
-      margin-top: -4px;
-    }
-
-    .auth-forgot-btn {
-      border: 0;
-      background: none;
-      color: #2B5FD9;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 2px 0;
-    }
-
-    .auth-forgot-btn:hover {
-      text-decoration: underline;
-    }
-
-    .auth-alert {
-      display: none;
-      font-size: 0.82rem;
-      font-weight: 600;
-      border-radius: 10px;
-      padding: 8px 11px;
-      margin-bottom: 10px;
-    }
-
-    .auth-alert.show {
-      display: block;
-    }
-
-    .auth-alert--error {
-      color: #B91C1C;
-      background: rgba(254, 242, 242, 0.9);
-      border: 1px solid rgba(185, 28, 28, 0.16);
-    }
-
-    .auth-alert--note {
-      color: #1E4BB8;
-      background: rgba(132, 167, 227, 0.18);
-      border: 1px solid rgba(43, 95, 217, 0.12);
-    }
-
-    .auth-submit-btn {
-      width: 100%;
-      height: 44px;
-      margin-top: 2px;
-      border: 0;
-      border-radius: 10px;
-      background: linear-gradient(180deg, #356CE8 0%, #2454C6 100%);
-      color: var(--white);
-      font-size: 0.92rem;
-      font-weight: 700;
-      box-shadow: 0 10px 22px rgba(43, 95, 217, 0.24);
-      cursor: pointer;
-      transition: filter 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
-    }
-
-    .auth-submit-btn:hover {
-      filter: brightness(0.96);
-      box-shadow: 0 12px 26px rgba(43, 95, 217, 0.3);
-    }
-
-    .auth-submit-btn:active {
-      transform: translateY(1px);
-    }
-
-    .auth-secondary-btn {
-      width: 100%;
-      height: 42px;
-      border-radius: 10px;
-      border: 1px solid rgba(17, 24, 39, 0.14);
-      background: rgba(255, 255, 255, 0.72);
-      color: var(--black);
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .auth-secondary-btn:hover {
-      background: var(--white);
-      border-color: var(--black);
-    }
-
-    .auth-disclaimer {
-      margin-top: 14px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(17, 24, 39, 0.08);
-      text-align: center;
-      font-size: 0.74rem;
-      color: #4B5563;
-      line-height: 1.4;
-    }
-
-    .auth-account-view {
-      display: grid;
-      gap: 14px;
-      text-align: center;
-      justify-items: center;
-      padding: 16px 0 4px;
-    }
-
-    .auth-avatar {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: rgba(43, 95, 217, 0.14);
-      color: #2B5FD9;
-      font-size: 1.4rem;
-      font-weight: 700;
-      display: grid;
-      place-items: center;
-    }
-
-    .auth-account-name {
-      font-size: 1.25rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-    }
-
-    .auth-account-pill {
-      width: 100%;
-      display: grid;
-      gap: 4px;
-      padding: 11px 14px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.62);
-      border: 1px solid rgba(255, 255, 255, 0.86);
-      font-size: 0.85rem;
-      color: #4B5563;
-    }
-
-    .auth-account-actions {
-      width: 100%;
-      display: grid;
-      gap: 8px;
-      margin-top: 2px;
-    }
-
-    @media (max-width: 600px) {
-      .auth-modal-card {
-        padding: 24px 20px 18px;
-      }
-    }
-
     /* 3-Stage HEPA Showcase (Consolidated) */
     #hepa-filtration {
       display: flex;
       flex-direction: column;
-      height: 100dvh;
+      height: calc(100dvh - var(--sticky-h));
       width: 100%;
+      padding: 12px 0 0;
       margin: 0;
       overflow: hidden;
       background: var(--white);
+      scroll-snap-align: start;
     }
 
     #hepa-filtration .section-head {
       flex-shrink: 0;
-      margin: 0 auto 16px;
+      margin: 0 auto 10px;
       line-height: normal;
     }
 
@@ -1420,6 +1027,18 @@
     }
 
     /* Why Levoit Bento */
+    #why-levoit {
+      min-height: calc(100dvh - var(--sticky-h));
+      padding: 18px 0 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    #why-levoit .section-head {
+      margin-bottom: 24px;
+    }
+
     .why-bento {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -1427,7 +1046,8 @@
     }
 
     .why-card {
-      padding: 18px;
+      padding: 20px;
+      min-height: clamp(148px, 19dvh, 178px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -1473,18 +1093,42 @@
     .why-card p {
       font-size: 0.85rem;
       color: var(--muted);
+      line-height: 1.48;
     }
 
     /* Inside the Lineup */
+    #spotlight {
+      min-height: 0;
+      padding: 0;
+      background: var(--off-white);
+      border-top: 1px solid var(--border);
+    }
+
+    #spotlight .section-head {
+      margin-bottom: 20px;
+    }
+
     .spotlight-stack {
       display: grid;
-      gap: 16px;
+      gap: 0;
+    }
+
+    .spotlight-slide {
+      min-height: calc(100dvh - var(--sticky-h));
+      padding: 8px 0 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      scroll-snap-align: start;
     }
 
     .spotlight-card {
+      background: var(--white);
       display: grid;
       grid-template-columns: 1fr 1.15fr;
-      align-items: stretch;
+      align-items: center;
+      width: calc(100% - 38px);
+      margin: 0 auto;
     }
 
     .spotlight-card-reverse {
@@ -1495,8 +1139,6 @@
     .spotlight-card-reverse .spotlight-media {
       grid-column: 2;
       grid-row: 1;
-      aspect-ratio: 1;
-      height: auto;
     }
 
     .spotlight-card-reverse .spotlight-body {
@@ -1505,9 +1147,9 @@
     }
 
     .spotlight-media {
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 1 / 1;
       width: 100%;
-      height: 100%;
+      height: auto;
       background: var(--off-white);
       overflow: hidden;
     }
@@ -1515,16 +1157,16 @@
     .spotlight-media img {
       width: 100%;
       height: 100%;
-      object-fit: contain;
+      object-fit: cover;
       object-position: center;
     }
 
     .spotlight-body {
-      padding: 24px 28px;
+      padding: 28px 34px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
+      justify-content: center;
+      gap: 18px;
     }
 
     .spotlight-copy {
@@ -1555,14 +1197,29 @@
     .spec-pills {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 12px;
     }
 
     .spec-pill {
-      padding: 11px 13px;
+      padding: 13px 15px;
       border-radius: 12px;
       background: var(--off-white);
       border: 1px solid var(--border);
+    }
+
+    .spotlight-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: rgba(132, 167, 227, 0.12);
+      border: 1px solid rgba(132, 167, 227, 0.28);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #2B539A;
+      text-align: center;
     }
 
     .spec-pill strong {
@@ -1588,7 +1245,7 @@
 
     /* Comparison Table */
     #compare {
-      padding-bottom: 0;
+      padding: 57px 0 0;
     }
 
     #compare .comparison-grid {
@@ -1739,6 +1396,10 @@
     }
 
     @media (min-width: 769px) {
+      html {
+        scroll-snap-type: y proximity;
+      }
+
       #compare .comparison-grid {
         display: grid;
         grid-template-columns: minmax(0, 35fr) minmax(0, 65fr);
@@ -1750,6 +1411,11 @@
         display: block;
         width: 100%;
         transform: translateX(-20px);
+      }
+
+      #compare .product-image {
+        max-height: 58dvh;
+        object-fit: contain;
       }
     }
 
@@ -1771,11 +1437,23 @@
     }
 
     /* Levoit Stories */
+    #stories {
+      min-height: calc(100dvh - var(--sticky-h));
+      padding: 24px 0 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    #stories .section-head {
+      margin-bottom: 24px;
+    }
+
     .stories-track {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 16px;
-      align-items: start;
+      align-items: stretch;
     }
 
     .story-card {
@@ -1793,7 +1471,8 @@
     }
 
     .story-media {
-      aspect-ratio: 9 / 16;
+      aspect-ratio: auto;
+      height: clamp(360px, 64dvh, 560px);
       background: var(--off-white);
       overflow: hidden;
     }
@@ -1847,6 +1526,16 @@
     .carousel-dots .dot.active {
       width: 22px;
       background: var(--blue);
+    }
+
+    /* Mobile-only horizontal swipe helpers (hidden on desktop) */
+    .bento-benefits-wrap {
+      display: contents;
+    }
+
+    .swipe-controls,
+    .swipe-arrow {
+      display: none;
     }
 
     /* FAQs */
@@ -1927,16 +1616,17 @@
       display: flex;
       flex-direction: column;
       width: 100%;
-      height: 100dvh;
+      height: calc(100dvh - var(--sticky-h));
       padding: 0;
-      margin: 0;
+      margin: -7px 0 0;
       overflow: hidden;
       background: var(--white);
+      scroll-snap-align: start;
     }
 
     #about-us .section-head {
       flex-shrink: 0;
-      margin: 0 auto 16px;
+      margin: 0 auto 10px;
       line-height: normal;
     }
 
@@ -1960,18 +1650,21 @@
     @media (max-width: 600px) {
       #about-us {
         height: auto;
-        padding: 0;
+        padding: 12px 0 0;
+        margin-top: 0;
       }
 
       #about-us .section-head {
-        margin: 0 auto 12px;
+        margin: 0 auto 10px;
       }
 
       .about-media {
         flex: 0 0 auto;
+        display: block;
       }
 
       .about-media img {
+        width: 100%;
         height: auto;
         aspect-ratio: 9 / 16;
         object-fit: cover;
@@ -1985,11 +1678,12 @@
       margin: 0;
       line-height: 0;
       background: var(--white);
+      scroll-snap-align: start;
     }
 
     .map-showcase img {
       width: 100%;
-      max-height: 92vh;
+      max-height: 58dvh;
       height: auto;
       object-fit: contain;
       margin: 0 auto;
@@ -1999,7 +1693,7 @@
     .footer {
       background: var(--black);
       color: rgba(255, 255, 255, 0.78);
-      padding: 24px 0 16px;
+      padding: 18px 0 14px;
     }
 
     .footer-grid {
@@ -2106,14 +1800,23 @@
       right: 0;
       bottom: 0;
       z-index: 150;
+      height: 45px;
       background: rgba(132, 167, 227, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
       text-align: center;
-      padding: 10px 16px;
-      font-size: 0.9rem;
+      padding: 5px 12px;
+      font-size: 0.84rem;
+      line-height: 1.25;
       font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
       border-top: 1px solid rgba(255, 255, 255, 0.3);
     }
 
@@ -2122,11 +1825,179 @@
       text-underline-offset: 3px;
     }
 
+    /* Call FAB (Left Mirror of Help FAB) */
+    .call-widget {
+      position: fixed;
+      left: 20px;
+      bottom: calc(var(--sticky-h) + 10px);
+      z-index: 180;
+    }
+
+    .call-fab {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      background: var(--blue);
+      color: var(--white);
+      box-shadow: 0 10px 24px rgba(17, 17, 17, 0.22);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .call-fab:hover {
+      transform: scale(1.06);
+      background: #354662;
+    }
+
+    .call-fab:focus-visible {
+      outline: 2px solid #2B5FD9;
+      outline-offset: 2px;
+    }
+
+    /* Glassmorphic Toll-Free Call Modal */
+    .call-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 255;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      background:
+        radial-gradient(circle at 24% 26%, rgba(132, 167, 227, 0.24), transparent 46%),
+        radial-gradient(circle at 76% 74%, rgba(173, 204, 248, 0.22), transparent 46%),
+        rgba(17, 24, 39, 0.26);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.2s ease, visibility 0s linear 0.2s;
+    }
+
+    .call-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transition: opacity 0.26s ease, visibility 0s;
+    }
+
+    .call-modal-card {
+      position: relative;
+      width: min(380px, calc(100vw - 32px));
+      padding: 32px 26px 24px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(20px) saturate(150%);
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 24px 60px rgba(30, 58, 110, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      text-align: center;
+      display: grid;
+      justify-items: center;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(16px) scale(0.95);
+      transition: transform 0.2s ease, opacity 0.18s ease;
+    }
+
+    .call-backdrop.open .call-modal-card {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.26s ease;
+    }
+
+    @supports not (backdrop-filter: blur(1px)) {
+      .call-modal-card {
+        background: rgba(255, 255, 255, 0.96);
+      }
+    }
+
+    .call-modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(17, 24, 39, 0.08);
+      background: rgba(255, 255, 255, 0.78);
+      color: #374151;
+      font-size: 1.2rem;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .call-modal-close:hover {
+      background: #354662;
+      color: var(--white);
+    }
+
+    .call-modal-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: rgba(132, 167, 227, 0.18);
+      border: 1px solid rgba(132, 167, 227, 0.35);
+      color: #354662;
+      display: grid;
+      place-items: center;
+      margin-bottom: 2px;
+    }
+
+    .call-modal-kicker {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #2B539A;
+    }
+
+    .call-modal-number {
+      font-size: clamp(1.45rem, 4.5vw, 1.75rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--black);
+      font-variant-numeric: tabular-nums;
+      transition: color 0.2s ease;
+    }
+
+    .call-modal-number:hover {
+      color: #2B5FD9;
+    }
+
+    .call-modal-sub {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+
+    .call-modal-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .call-modal-actions .btn {
+      height: 42px;
+      font-size: 0.88rem;
+    }
+
     /* Help Drawer */
     .help-widget {
       position: fixed;
       right: 20px;
-      bottom: 58px;
+      bottom: calc(var(--sticky-h) + 10px);
       z-index: 180;
       display: flex;
       flex-direction: column;
@@ -2336,18 +2207,6 @@
       padding-right: 40px;
       margin-bottom: 10px;
       flex-wrap: wrap;
-    }
-
-    .modal-badge {
-      display: inline-flex;
-      padding: 4px 10px;
-      border-radius: 6px;
-      background: rgba(132, 167, 227, 0.18);
-      color: #2B539A;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
     }
 
     .modal-product-tag {
@@ -2848,6 +2707,10 @@
       }
 
       .why-card.span-2 {
+        grid-column: span 1;
+      }
+
+      .why-card.why-feature-full {
         grid-column: span 2;
       }
 
@@ -2887,7 +2750,7 @@
       }
 
       .nav-inner {
-        height: 56px;
+        height: 44px;
         padding: 0;
         display: flex;
         align-items: center;
@@ -2906,12 +2769,12 @@
       }
 
       .nav-icon-btn {
-        width: 38px;
-        height: 38px;
+        width: 36px;
+        height: 36px;
       }
 
       .brand-logo {
-        height: 24px;
+        height: 20px;
       }
 
       .menu-toggle {
@@ -3076,7 +2939,7 @@
 
     @media (max-width: 600px) {
       body {
-        padding-bottom: 54px;
+        padding-bottom: var(--sticky-h);
       }
 
       .glass-card,
@@ -3086,19 +2949,34 @@
         -webkit-backdrop-filter: blur(10px);
       }
 
+      :root {
+        --sticky-h: 41px;
+      }
+
       .top-bar {
-        font-size: 0.76rem;
-        padding: 7px 10px;
+        height: 40px;
+        font-size: 0.72rem;
+        padding: 4px 8px;
+        line-height: 1.2;
       }
 
       .section {
-        padding: 20px 0;
+        padding: 22px 0;
+      }
+
+      .section-head {
+        margin-bottom: 8px;
+      }
+
+      .navbar {
+        padding-bottom: 0;
       }
 
       .hero-media img {
         height: auto;
         max-height: none;
         object-fit: contain;
+        background: var(--off-white);
       }
 
       .stats-strip {
@@ -3115,83 +2993,181 @@
 
       .stats-grid {
         display: grid;
-        grid-template-columns: 1.45fr 0.85fr 0.75fr 0.95fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         width: 100%;
-        align-items: center;
+        align-items: stretch;
       }
 
       .stats-grid .stat-box {
         min-width: 0;
-        padding: 4px 6px;
-        display: block;
+        padding: 10px 8px;
+        display: grid;
+        place-items: center;
         text-align: center;
       }
 
       .stats-grid .stat-box+.stat-box {
+        border-left: 0;
+      }
+
+      .stats-grid .stat-box:nth-child(even) {
         border-left: 1px solid rgba(132, 167, 227, 0.5);
       }
 
       .stats-grid .stat-box:nth-child(n+3) {
-        border-top: 0;
+        border-top: 1px solid rgba(132, 167, 227, 0.5);
       }
 
       .stats-grid .stat-val {
-        font-size: 0.8rem;
+        font-size: 1.08rem;
         line-height: 1.15;
         white-space: nowrap;
       }
 
       .stats-grid .stat-lbl {
-        display: none;
+        display: block;
+        font-size: 0.72rem;
+        line-height: 1.25;
+        margin-top: 2px;
       }
 
       .benefit-card {
         flex: 0 0 82%;
         min-width: 240px;
+        height: auto;
+        aspect-ratio: 16 / 10;
+      }
+
+      #features {
+        height: auto;
+        padding: 14px 0 8px;
       }
 
       #features .container {
         position: relative;
+        height: auto;
+        gap: 10px;
+      }
+
+      .bento-features {
+        flex: 0 0 auto;
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .bento-right {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+        gap: 10px;
+      }
+
+      .feature-card.tall,
+      .bento-right .feature-card {
+        aspect-ratio: 4 / 3;
+        height: auto;
+      }
+
+      .bento-benefits-wrap {
+        display: block;
+        position: relative;
+        width: 100%;
       }
 
       .bento-benefits {
+        flex: 0 0 auto;
         width: 100%;
         min-width: 0;
+        gap: 10px;
+        padding-bottom: 0;
+        scrollbar-width: none;
       }
 
-      .benefits-scroll-cue {
-        display: grid;
-        position: absolute;
-        right: 0;
-        bottom: 12px;
-        z-index: 5;
-        width: 42px;
-        height: 42px;
-        place-items: center;
-        border: 0;
-        border-radius: 50%;
-        background: var(--blue);
-        color: var(--white);
-        box-shadow: 0 6px 16px rgba(17, 17, 17, 0.2);
-        font-size: 1.4rem;
-        cursor: pointer;
-      }
-
-      .benefits-scroll-cue[hidden] {
+      .bento-benefits::-webkit-scrollbar {
         display: none;
       }
 
-      .benefits-scroll-cue:disabled {
-        opacity: 0.42;
-        cursor: default;
+      .product-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        scroll-behavior: smooth;
+        gap: 12px;
+        padding-bottom: 4px;
+        scrollbar-width: none;
+      }
+
+      .product-grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      #products {
+        min-height: 0;
+        padding: 10px 0 14px;
+      }
+
+      #products .section-head {
+        margin-bottom: 10px;
+      }
+
+      .product-card {
+        flex: 0 0 84%;
+        scroll-snap-align: start;
+        padding: 14px;
+        gap: 10px;
+      }
+
+      .product-media {
+        width: 100%;
+        height: 220px;
+        margin: 0;
+        padding: 14px;
+      }
+
+      .swipe-arrow {
+        display: inline-flex;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 1px solid rgba(17, 24, 39, 0.12);
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        color: #354662;
+        box-shadow: 0 4px 12px rgba(17, 24, 39, 0.14);
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+        transition: opacity 0.2s ease, transform 0.15s ease, background 0.2s ease;
+      }
+
+      .swipe-arrow:active {
+        transform: scale(0.94);
+        background: var(--white);
+      }
+
+      .swipe-arrow:disabled {
+        opacity: 0.35;
+        pointer-events: none;
+      }
+
+      .swipe-controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 10px;
+      }
+
+      .swipe-controls .carousel-dots {
+        display: flex;
+        margin-top: 0;
       }
 
       #hepa-filtration {
         height: auto;
-        min-height: 0;
+        padding: 10px 0 14px;
         overflow: visible;
-        padding: 20px 0 8px;
-        line-height: 1.35;
       }
 
       #hepa-filtration .section-head {
@@ -3200,79 +3176,19 @@
         margin-bottom: 10px;
       }
 
-      #hepa-filtration .section-head p {
-        display: none;
-      }
-
       #hepa-filtration .responsive-picture {
         display: block;
+        flex: 0 0 auto;
         width: 100%;
-        height: min(58dvh, 520px);
         line-height: 0;
       }
 
       #hepa-filtration img {
-        flex: 0 0 auto;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
         padding: 0;
-      }
-
-      .hepa-mobile-details {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 8px;
-        padding: 10px 12px 4px;
-        line-height: 1.3;
-      }
-
-      .hepa-mobile-details[hidden] {
-        display: none;
-      }
-
-      .hepa-mobile-details ol {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 6px;
-        list-style: none;
-        flex: 1;
-        min-width: 0;
-      }
-
-      .hepa-mobile-details li {
-        display: grid;
-        gap: 0;
-        padding: 7px 8px;
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        background: var(--off-white);
-        text-align: center;
-      }
-
-      .hepa-mobile-details li strong {
-        font-size: 0.72rem;
-        line-height: 1.25;
-        white-space: nowrap;
-      }
-
-      .hepa-mobile-details li span {
-        display: none;
-      }
-
-      .hepa-mobile-badge {
-        flex: 0 0 auto;
-        justify-self: end;
-        margin: 0;
-        padding: 6px 9px;
-        border: 1px solid rgba(132, 167, 227, 0.65);
-        border-radius: 999px;
-        color: #35537f;
-        background: rgba(132, 167, 227, 0.16);
-        font-size: 0.64rem;
-        font-weight: 700;
-        line-height: 1.1;
-        text-transform: uppercase;
-        letter-spacing: 0.04em;
-        white-space: nowrap;
       }
 
       .map-showcase img {
@@ -3282,8 +3198,26 @@
         object-fit: contain;
       }
 
+      #spotlight .section-head {
+        margin-bottom: 12px;
+      }
+
+      .spotlight-slide {
+        min-height: 0;
+        padding: 8px 0 12px;
+      }
+
+      .spotlight-slide:first-child {
+        padding-top: 12px;
+      }
+
+      .spotlight-slide:last-child {
+        padding-bottom: 14px;
+      }
+
       .spotlight-card {
         grid-template-columns: 1fr;
+        width: 100%;
       }
 
       .spotlight-card-reverse {
@@ -3296,49 +3230,107 @@
         grid-row: auto;
       }
 
+      .spotlight-media,
       .spotlight-card-reverse .spotlight-media {
-        aspect-ratio: 4 / 3;
-        height: 100%;
+        aspect-ratio: 1 / 1;
+        height: auto;
       }
 
       .spotlight-body {
-        padding: 20px;
+        padding: 14px 16px;
+        gap: 10px;
       }
 
-      .spec-pills,
+      .spec-pills {
+        grid-template-columns: 1fr 1fr;
+        gap: 7px;
+      }
+
+      .spec-pill {
+        padding: 8px 10px;
+      }
+
+      .spec-pill strong {
+        font-size: 0.78rem;
+      }
+
+      .spec-pill span {
+        font-size: 0.72rem;
+      }
+
       .spotlight-actions {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      #why-levoit {
+        min-height: 0;
+        padding: 10px 0 14px;
+      }
+
+      #why-levoit .section-head {
+        margin-bottom: 14px;
       }
 
       .why-bento {
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        gap: 8px;
       }
 
       .why-card {
-        padding: 12px;
-        gap: 8px;
+        padding: 12px 10px;
+        min-height: 0;
+        gap: 6px;
       }
 
       .why-card.span-2 {
         grid-column: span 1;
       }
 
+      .why-card.why-feature-full {
+        grid-column: span 2;
+      }
+
       .why-num {
-        font-size: 1.1rem;
+        font-size: 1.05rem;
       }
 
       .why-card h3 {
-        font-size: 0.88rem;
+        font-size: 0.85rem;
       }
 
       .why-card p {
         display: none;
       }
 
+      #compare {
+        padding: 10px 0 12px;
+      }
+
+      #faqs {
+        padding: 10px 0 14px;
+      }
+
+      .faq-q {
+        padding: 11px 13px;
+        font-size: 0.86rem;
+      }
+
+      .footer {
+        padding: 18px 0 16px;
+      }
+
       .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 16px;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      #stories {
+        min-height: 0;
+        padding: 12px 0 14px;
+      }
+
+      #stories .section-head {
+        margin-bottom: 10px;
       }
 
       .stories-track {
@@ -3346,7 +3338,7 @@
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         scroll-behavior: smooth;
-        gap: 14px;
+        gap: 12px;
         padding-bottom: 6px;
         scrollbar-width: none;
       }
@@ -3361,18 +3353,31 @@
         scroll-snap-align: start;
       }
 
+      .story-media {
+        height: auto;
+        aspect-ratio: 9 / 16;
+      }
+
       .carousel-dots {
         display: flex;
+        margin-top: 10px;
       }
 
       .sticky-footer {
-        font-size: 0.78rem;
-        padding: 9px 10px;
+        height: 41px;
+        font-size: 0.7rem;
+        padding: 4px 8px;
+        line-height: 1.2;
+      }
+
+      .call-widget {
+        left: 12px;
+        bottom: calc(var(--sticky-h) + 8px);
       }
 
       .help-widget {
-        right: 14px;
-        bottom: 52px;
+        right: 12px;
+        bottom: calc(var(--sticky-h) + 8px);
       }
 
       .enquiry-drawer {
@@ -3396,13 +3401,8 @@
       .cart-backdrop,
       .cart-drawer,
       .cart-drawer.open,
-      .auth-backdrop,
-      .auth-modal-card,
-      .auth-modal-card .auth-tabs,
-      .auth-modal-card .auth-head,
-      .auth-modal-card .auth-form,
-      .auth-modal-card .auth-account-view,
-      .auth-modal-card .auth-disclaimer,
+      .call-backdrop,
+      .call-modal-card,
       .modal-backdrop,
       .modal-card,
       #compare .floating-product,
@@ -3427,16 +3427,6 @@
 
       .cal-confirm.is-playing .cal-tick {
         stroke-dashoffset: 0;
-      }
-
-      .auth-modal-card .auth-tabs,
-      .auth-modal-card .auth-head,
-      .auth-modal-card .auth-form,
-      .auth-modal-card .auth-account-view,
-      .auth-modal-card .auth-disclaimer {
-        opacity: 1;
-        transform: none;
-        filter: none;
       }
     }
   </style>
@@ -3477,15 +3467,6 @@
         <div class="nav-drawer-footer">Hotline: <a href="tel:18003137163">1800-313-7163</a></div>
       </div>
       <div class="nav-actions">
-        <button type="button" class="nav-icon-btn" id="navAccountBtn" aria-label="Sign in or Sign up"
-          aria-controls="authModal" aria-expanded="false" title="Sign in / Sign up">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-            <circle cx="12" cy="7" r="4" />
-          </svg>
-          <span class="account-dot" aria-hidden="true"></span>
-        </button>
         <button type="button" class="nav-icon-btn" id="navCartBtn" aria-label="Shopping cart" aria-controls="cartDrawer"
           aria-expanded="false" title="Cart">
           <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
@@ -3539,7 +3520,6 @@
     <div class="container">
       <div class="section-head">
         <h2>Built for Indian air</h2>
-        <p>Quiet overnight comfort, visible air quality, and deep multi-stage filtration.</p>
       </div>
 
       <div class="bento-features">
@@ -3585,42 +3565,42 @@
         </div>
       </div>
 
-      <div class="bento-benefits" id="bentoBenefits">
-        <div class="glass-card benefit-card">
-          <div class="benefit-media">
-            <img src="images/build4.webp" alt="Allergen relief at home" width="1000" height="750" loading="lazy"
-              decoding="async" />
+      <div class="bento-benefits-wrap">
+        <div class="bento-benefits" id="bentoBenefits">
+          <div class="glass-card benefit-card">
+            <div class="benefit-media">
+              <img src="images/build4.webp" alt="Allergen relief at home" width="1000" height="750" loading="lazy"
+                decoding="async" />
+            </div>
+            <div class="card-overlay">
+              <span class="benefit-stat">0.3 Microns</span>
+              <h3>Allergen &amp; dust capture</h3>
+            </div>
           </div>
-          <div class="card-overlay">
-            <span class="benefit-stat">0.3 Microns</span>
-            <h3>Allergen &amp; dust capture</h3>
-          </div>
-        </div>
 
-        <div class="glass-card benefit-card">
-          <div class="benefit-media">
-            <img src="images/build5.webp" alt="Pet-friendly air purification" width="1000" height="750" loading="lazy"
-              decoding="async" />
+          <div class="glass-card benefit-card">
+            <div class="benefit-media">
+              <img src="images/build5.webp" alt="Pet-friendly air purification" width="1000" height="750" loading="lazy"
+                decoding="async" />
+            </div>
+            <div class="card-overlay">
+              <span class="benefit-stat">Pet Friendly</span>
+              <h3>Cleaner air for pet homes</h3>
+            </div>
           </div>
-          <div class="card-overlay">
-            <span class="benefit-stat">Pet Friendly</span>
-            <h3>Cleaner air for pet homes</h3>
-          </div>
-        </div>
 
-        <div class="glass-card benefit-card">
-          <div class="benefit-media">
-            <img src="images/build6.webp" alt="Home AQI and easy control" width="1000" height="750" loading="lazy"
-              decoding="async" />
-          </div>
-          <div class="card-overlay">
-            <span class="benefit-stat">Plug &amp; Play</span>
-            <h3>Live AQI &amp; easy setup</h3>
+          <div class="glass-card benefit-card">
+            <div class="benefit-media">
+              <img src="images/build6.webp" alt="Home AQI and easy control" width="1000" height="750" loading="lazy"
+                decoding="async" />
+            </div>
+            <div class="card-overlay">
+              <span class="benefit-stat">Plug &amp; Play</span>
+              <h3>Live AQI &amp; easy setup</h3>
+            </div>
           </div>
         </div>
       </div>
-      <button type="button" class="benefits-scroll-cue" id="benefitsScrollCue"
-        aria-label="Scroll to more air-quality benefits" aria-controls="bentoBenefits" hidden>→</button>
     </div>
   </section>
 
@@ -3629,7 +3609,6 @@
     <div class="container">
       <div class="section-head">
         <h2>Our Products</h2>
-        <p>Available across India with official warranty and genuine filters.</p>
       </div>
 
       <div class="product-grid">
@@ -3645,14 +3624,14 @@
                 class="price-online">₹5,999*</span></div>
           </div>
           <div class="btn-group">
+            <button type="button" class="btn btn-primary btn-demo" data-product="Core Mini" data-intent="Demo">Book a
+              Demo</button>
             <div class="btn-row">
-              <button type="button" class="btn btn-primary add-to-cart" data-id="core-mini" data-product="Core Mini"
+              <button type="button" class="btn btn-demo add-to-cart" data-id="core-mini" data-product="Core Mini"
                 data-price="5999" data-image="https://m.media-amazon.com/images/I/61qe7hzT8SL._SL250_.jpg">Add to
                 Cart</button>
               <a href="https://levoitindia.in/levoit-core-mini" class="btn btn-outline">View Details</a>
             </div>
-            <div class="demo-reveal"><button type="button" class="btn btn-demo" data-product="Core Mini"
-                data-intent="Demo">Book a Demo</button></div>
           </div>
         </article>
 
@@ -3669,15 +3648,15 @@
                 class="price-online">₹10,999*</span></div>
           </div>
           <div class="btn-group">
+            <button type="button" class="btn btn-primary btn-demo" data-product="Core 300" data-intent="Demo">Book a
+              Demo</button>
             <div class="btn-row">
-              <button type="button" class="btn btn-primary add-to-cart" data-id="core-300" data-product="Core 300"
+              <button type="button" class="btn btn-demo add-to-cart" data-id="core-300" data-product="Core 300"
                 data-price="10999"
                 data-image="https://levoitindia.in/images/products/levoit-300/Core-300-Main.jpg?ver=1">Add to
                 Cart</button>
               <a href="https://levoitindia.in/levoit-300" class="btn btn-outline">View Details</a>
             </div>
-            <div class="demo-reveal"><button type="button" class="btn btn-demo" data-product="Core 300"
-                data-intent="Demo">Book a Demo</button></div>
           </div>
         </article>
 
@@ -3693,16 +3672,36 @@
                 class="price-online">₹13,999*</span></div>
           </div>
           <div class="btn-group">
+            <button type="button" class="btn btn-primary btn-demo" data-product="Core 300S" data-intent="Demo">Book a
+              Demo</button>
             <div class="btn-row">
-              <button type="button" class="btn btn-primary add-to-cart" data-id="core-300s" data-product="Core 300S"
+              <button type="button" class="btn btn-demo add-to-cart" data-id="core-300s" data-product="Core 300S"
                 data-price="13999"
                 data-image="https://levoitindia.in/images/products/levoit-300S/Levoit-300S-01.jpg">Add to Cart</button>
               <a href="https://levoitindia.in/levoit-300s" class="btn btn-outline">View Details</a>
             </div>
-            <div class="demo-reveal"><button type="button" class="btn btn-demo" data-product="Core 300S"
-                data-intent="Demo">Book a Demo</button></div>
           </div>
         </article>
+      </div>
+
+      <div class="swipe-controls" aria-label="Product carousel controls">
+        <button type="button" class="swipe-arrow" id="productsPrevBtn" aria-label="Previous product">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <div id="productsCarouselDots" class="carousel-dots" role="group" aria-label="Products pagination">
+          <button type="button" class="dot active" aria-label="Show product 1 of 3" aria-pressed="true"></button>
+          <button type="button" class="dot" aria-label="Show product 2 of 3" aria-pressed="false"></button>
+          <button type="button" class="dot" aria-label="Show product 3 of 3" aria-pressed="false"></button>
+        </div>
+        <button type="button" class="swipe-arrow" id="productsNextBtn" aria-label="Next product">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
       </div>
     </div>
   </section>
@@ -3711,21 +3710,12 @@
   <section id="hepa-filtration">
     <div class="container section-head">
       <h2>3-Stage HEPA Filtration</h2>
-      <p>Pre-filter, H13 True HEPA, and activated carbon engineered for Indian air.</p>
     </div>
     <picture class="responsive-picture">
       <source media="(max-width: 600px)" srcset="images/features.webp" width="900" height="1200" />
       <img src="images/hepa.webp" alt="3-Stage HEPA Filtration — Pre-Filter, H13 True HEPA, and Activated Carbon"
         width="1576" height="608" loading="lazy" decoding="async" />
     </picture>
-    <!-- <div class="hepa-mobile-details" id="hepaMobileDetails" hidden>
-      <ol>
-        <li><strong>1. Pre-Filter</strong><span>Dust &amp; hair</span></li>
-        <li><strong>2. H13 HEPA</strong><span>99.97% PM2.5</span></li>
-        <li><strong>3. Carbon</strong><span>Odors &amp; smog</span></li>
-      </ol>
-      <p class="hepa-mobile-badge">For Indian air</p>
-    </div> -->
   </section>
 
   <!-- Why Levoit -->
@@ -3733,7 +3723,6 @@
     <div class="container">
       <div class="section-head">
         <h2>Cleaner air, better life</h2>
-        <p>Why Levoit stands out against generic purifiers in everyday Indian homes.</p>
       </div>
       <div class="why-bento">
         <div class="glass-card why-card span-2 dark"><span class="why-num">0% Ozone</span>
@@ -3757,19 +3746,37 @@
         <div class="glass-card why-card"><span class="why-num">60 Sec</span>
           <div>
             <h3>Twist-off filter swaps</h3>
-            <p>No tools or fragile clips—open the base, swap the filter, and twist back.</p>
+            <p>No tools or clips—twist open the base, swap in a genuine filter, and twist back.</p>
           </div>
         </div>
         <div class="glass-card why-card span-2"><span class="why-num">Display Off</span>
           <div>
             <h3>Zero clutter, lights-off comfort</h3>
-            <p>Compact bedside footprint with a one-tap display-off button for pitch-dark sleep.</p>
+            <p>One-tap display off with Sleep Mode, 2/4/8 hr timers, and child lock for undisturbed nights. Its compact bedside footprint keeps controls clutter-free so bedrooms stay calm and pitch-dark.</p>
           </div>
         </div>
         <div class="glass-card why-card accent"><span class="why-num">VeSync</span>
           <div>
             <h3>Real filter life tracking</h3>
             <p>Tracks remaining percentage and schedules runs around peak traffic or cooking hours.</p>
+          </div>
+        </div>
+        <div class="glass-card why-card accent"><span class="why-num">99.97%</span>
+          <div>
+            <h3>H13 True HEPA capture</h3>
+            <p>Traps fine PM2.5, dust, smoke, pollen, and pet dander down to 0.3 microns.</p>
+          </div>
+        </div>
+        <div class="glass-card why-card"><span class="why-num">AirSight™</span>
+          <div>
+            <h3>Live PM2.5 auto-sensing</h3>
+            <p>Reads indoor air in real time and adjusts fan speed automatically on Core 300S.</p>
+          </div>
+        </div>
+        <div class="glass-card why-card span-2 dark why-feature-full"><span class="why-num">2+ Yrs</span>
+          <div>
+            <h3>Official India warranty &amp; doorstep care</h3>
+            <p>Protected by genuine replacement filters, toll-free India support (1800 313 7163), and PAN India doorstep home service.</p>
           </div>
         </div>
       </div>
@@ -3779,11 +3786,12 @@
   <!-- Inside the Lineup -->
   <section class="section" id="spotlight">
     <div class="container">
-      <div class="section-head">
-        <h2>Inside the lineup</h2>
-      </div>
       <div class="spotlight-stack">
-        <article class="glass-card spotlight-card">
+        <div class="spotlight-slide">
+          <div class="section-head">
+            <h2>Inside the lineup</h2>
+          </div>
+          <article class="glass-card spotlight-card">
           <div class="spotlight-media"><img src="images/core-mini.webp" alt="Levoit Core Mini filter technology"
               width="1000" height="1000" loading="lazy" decoding="async" /></div>
           <div class="spotlight-body">
@@ -3810,6 +3818,7 @@
                 <span>Stays subtle during calls, reading, or sleep</span>
               </div>
             </div>
+            <div class="spotlight-meta">2+ Yr Official Warranty · Genuine Filters · PAN India Support</div>
             <div class="spotlight-actions">
               <button type="button" class="btn btn-primary open-enquiry" data-product="Core Mini"
                 data-intent="Offer Price">Get Offer Price</button>
@@ -3817,7 +3826,9 @@
             </div>
           </div>
         </article>
+        </div>
 
+        <div class="spotlight-slide">
         <article class="glass-card spotlight-card spotlight-card-reverse">
           <div class="spotlight-media"><img src="images/core-300.webp" alt="Levoit Core 300 bedroom performance"
               width="1000" height="1000" loading="lazy" decoding="async" /></div>
@@ -3845,6 +3856,7 @@
                 <span>Set 2/4/8 hr auto-off with worry-free touch lock</span>
               </div>
             </div>
+            <div class="spotlight-meta">2+ Yr Official Warranty · Genuine Filters · PAN India Support</div>
             <div class="spotlight-actions">
               <button type="button" class="btn btn-primary open-enquiry" data-product="Core 300"
                 data-intent="Offer Price">Get Offer Price</button>
@@ -3852,6 +3864,7 @@
             </div>
           </div>
         </article>
+        </div>
       </div>
     </div>
   </section>
@@ -3861,7 +3874,6 @@
     <div class="container">
       <div class="section-head">
         <h2>Quick comparison</h2>
-        <p>Typical performance and specs at a glance for Indian homes.</p>
       </div>
       <div class="comparison-grid">
         <div class="product-illustration-wrapper">
@@ -3933,7 +3945,6 @@
   <section id="about-us" aria-labelledby="aboutUsHeading">
     <div class="container section-head">
       <h2 id="aboutUsHeading">About Us</h2>
-      <p>Global air-care engineering built for quiet, ozone-free comfort in Indian homes.</p>
     </div>
     <div class="about-media">
       <picture class="responsive-picture">
@@ -3949,7 +3960,6 @@
     <div class="container">
       <div class="section-head">
         <h2>Levoit Stories</h2>
-        <p>Real cleaner-air moments from homes across India</p>
       </div>
 
       <div id="storiesTrack" class="stories-track">
@@ -3990,12 +4000,26 @@
         </div>
       </div>
 
-      <div id="storiesCarouselDots" class="carousel-dots" role="group" aria-label="Levoit Stories pagination">
-        <button type="button" class="dot active" aria-label="Show story 1 of 5" aria-pressed="true"></button>
-        <button type="button" class="dot" aria-label="Show story 2 of 5" aria-pressed="false"></button>
-        <button type="button" class="dot" aria-label="Show story 3 of 5" aria-pressed="false"></button>
-        <button type="button" class="dot" aria-label="Show story 4 of 5" aria-pressed="false"></button>
-        <button type="button" class="dot" aria-label="Show story 5 of 5" aria-pressed="false"></button>
+      <div class="swipe-controls" aria-label="Stories carousel controls">
+        <button type="button" class="swipe-arrow" id="storiesPrevBtn" aria-label="Previous story">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <div id="storiesCarouselDots" class="carousel-dots" role="group" aria-label="Levoit Stories pagination">
+          <button type="button" class="dot active" aria-label="Show story 1 of 5" aria-pressed="true"></button>
+          <button type="button" class="dot" aria-label="Show story 2 of 5" aria-pressed="false"></button>
+          <button type="button" class="dot" aria-label="Show story 3 of 5" aria-pressed="false"></button>
+          <button type="button" class="dot" aria-label="Show story 4 of 5" aria-pressed="false"></button>
+          <button type="button" class="dot" aria-label="Show story 5 of 5" aria-pressed="false"></button>
+        </div>
+        <button type="button" class="swipe-arrow" id="storiesNextBtn" aria-label="Next story">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
       </div>
     </div>
   </section>
@@ -4005,7 +4029,6 @@
     <div class="container">
       <div class="section-head">
         <h2>Quick FAQs</h2>
-        <p>Hover or tap any question to reveal the answer.</p>
       </div>
       <div class="faq-grid">
         <div class="faq-card"><button type="button" class="faq-q" aria-expanded="false">How often should I replace the
@@ -4161,6 +4184,39 @@
     </button>
   </div>
 
+  <!-- Left Call FAB -->
+  <div class="call-widget">
+    <button type="button" class="call-fab" id="callFab" aria-label="Call toll-free support" aria-controls="callModal"
+      aria-expanded="false" title="Call 1800 313 7163">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path
+          d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Glassmorphic Toll-Free Call Modal -->
+  <div class="call-backdrop" id="callModal" aria-hidden="true" inert>
+    <div class="call-modal-card" role="dialog" aria-modal="true" aria-labelledby="callModalTitle">
+      <button type="button" class="call-modal-close" id="closeCallModal" aria-label="Close call popup">&times;</button>
+      <div class="call-modal-icon" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path
+            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+      </div>
+      <span class="call-modal-kicker">Toll-Free Support</span>
+      <a href="tel:18003137163" class="call-modal-number" id="callModalTitle">1800 313 7163</a>
+      <p class="call-modal-sub">Call us for more exciting offers</p>
+      <div class="call-modal-actions">
+        <a href="tel:18003137163" class="btn btn-primary">Call Now</a>
+        <button type="button" class="btn btn-outline" id="callModalOkBtn">OK</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Demo Modal -->
   <div class="modal-backdrop" id="demoModal" aria-hidden="true" inert>
     <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="demoModalTitle">
@@ -4280,114 +4336,6 @@
     </div>
   </aside>
 
-  <!-- Glassmorphic Sign In / Sign Up Modal -->
-  <div class="auth-backdrop" id="authModal" aria-hidden="true" inert>
-    <div class="auth-modal-card" role="dialog" aria-modal="true" aria-labelledby="authHeading">
-      <button type="button" class="auth-close" id="closeAuthModal" aria-label="Close account modal">&times;</button>
-
-      <div id="authFormsWrap">
-        <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
-          <button type="button" class="auth-tab" role="tab" id="tabSignIn" aria-selected="true"
-            aria-controls="signInForm">Sign In</button>
-          <button type="button" class="auth-tab" role="tab" id="tabSignUp" aria-selected="false"
-            aria-controls="signUpForm">Sign Up</button>
-        </div>
-
-        <div class="auth-head">
-          <h3 id="authHeading">Welcome back</h3>
-          <p id="authSubheading">Sign in to access your Levoit account.</p>
-        </div>
-
-        <p class="auth-alert auth-alert--error" id="authError" role="alert"></p>
-        <p class="auth-alert auth-alert--note" id="authNote" role="status"></p>
-
-        <form class="auth-form" id="signInForm" role="tabpanel" aria-labelledby="tabSignIn" novalidate>
-          <div class="auth-field-group">
-            <label for="signInEmail">Email Address</label>
-            <input id="signInEmail" class="auth-input" type="email" name="email" placeholder="you@example.com"
-              autocomplete="email" required />
-          </div>
-          <div class="auth-field-group">
-            <label for="signInPassword">Password</label>
-            <div class="auth-pw-wrap">
-              <input id="signInPassword" type="password" name="password" placeholder="Enter your password"
-                autocomplete="current-password" minlength="6" required />
-              <button type="button" class="auth-pw-toggle" data-target="signInPassword" aria-label="Show password">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                  <circle cx="12" cy="12" r="3" />
-                </svg>
-              </button>
-            </div>
-          </div>
-          <div class="auth-meta-row">
-            <button type="button" class="auth-forgot-btn" id="authForgotBtn">Forgot password?</button>
-          </div>
-          <button type="submit" class="auth-submit-btn">Sign In</button>
-        </form>
-
-        <form class="auth-form" id="signUpForm" role="tabpanel" aria-labelledby="tabSignUp" hidden novalidate>
-          <div class="auth-field-group">
-            <label for="signUpName">Full Name</label>
-            <input id="signUpName" class="auth-input" type="text" name="name" placeholder="Enter your full name"
-              autocomplete="name" required />
-          </div>
-          <div class="auth-field-group">
-            <label for="signUpEmail">Email Address</label>
-            <input id="signUpEmail" class="auth-input" type="email" name="email" placeholder="you@example.com"
-              autocomplete="email" required />
-          </div>
-          <div class="auth-field-group">
-            <label for="signUpPhone">Mobile Number</label>
-            <div class="auth-phone-wrap">
-              <span class="auth-phone-prefix">+91</span>
-              <input id="signUpPhone" type="tel" name="phone" placeholder="9876543210" inputmode="numeric"
-                maxlength="10" autocomplete="tel-national" required />
-            </div>
-          </div>
-          <div class="auth-field-group">
-            <label for="signUpPassword">Password</label>
-            <div class="auth-pw-wrap">
-              <input id="signUpPassword" type="password" name="password" placeholder="Minimum 6 characters"
-                autocomplete="new-password" minlength="6" required />
-              <button type="button" class="auth-pw-toggle" data-target="signUpPassword" aria-label="Show password">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                  <circle cx="12" cy="12" r="3" />
-                </svg>
-              </button>
-            </div>
-          </div>
-          <div class="auth-field-group">
-            <label for="signUpConfirm">Confirm Password</label>
-            <input id="signUpConfirm" class="auth-input" type="password" name="confirmPassword"
-              placeholder="Re-enter password" autocomplete="new-password" required />
-          </div>
-          <button type="submit" class="auth-submit-btn">Create Account</button>
-        </form>
-      </div>
-
-      <div class="auth-account-view" id="authAccountView" hidden>
-        <div class="auth-avatar" id="authAccountAvatar" aria-hidden="true">U</div>
-        <h3 class="auth-account-name" id="authAccountName">Signed In</h3>
-        <div class="auth-account-pill">
-          <span id="authAccountEmail"></span>
-          <span id="authAccountPhone"></span>
-        </div>
-        <div class="auth-account-actions">
-          <button type="button" class="auth-submit-btn" id="authContinueBtn">Continue Shopping</button>
-          <button type="button" class="auth-secondary-btn" id="authSignOutBtn">Sign Out</button>
-        </div>
-      </div>
-
-      <p class="auth-disclaimer">
-        Temporary demo sign-in for preview only. No passwords are stored or sent to a server.
-      </p>
-    </div>
-  </div>
-
   <script>
     const drawer = document.getElementById("enquiryDrawer");
     const fab = document.getElementById("helpFab");
@@ -4408,7 +4356,6 @@
     const closeDemoBtn = document.getElementById("closeDemoModal");
     const demoDoneBtn = document.getElementById("demoDoneBtn");
     const demoForm = document.getElementById("demoForm");
-    const demoMsg = document.getElementById("demoMsg");
     const demoConfirmName = document.getElementById("demoConfirmName");
     const demoConfirmMeta = document.getElementById("demoConfirmMeta");
     const demoErrorMsg = document.getElementById("demoErrorMsg");
@@ -4541,7 +4488,7 @@
     navBackdrop?.addEventListener("click", () => closeNav(true));
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        if (authModal?.classList.contains("open")) closeAuthModal();
+        if (callModal?.classList.contains("open")) closeCallModal();
         else if (cartDrawer?.classList.contains("open")) closeCartDrawer();
         else if (navLinks?.classList.contains("open")) closeNav(true);
         else if (drawer.classList.contains("open")) closeDrawer();
@@ -4658,70 +4605,113 @@
       });
     });
 
-    const storiesTrack = document.getElementById("storiesTrack");
-    const storyCards = storiesTrack ? Array.from(storiesTrack.querySelectorAll(".story-card")) : [];
-    const storyDots = Array.from(document.querySelectorAll("#storiesCarouselDots .dot"));
-    const setActiveDot = (index) => {
-      storyDots.forEach((dot, i) => {
-        dot.classList.toggle("active", i === index);
-        dot.setAttribute("aria-pressed", i === index ? "true" : "false");
-      });
-    };
-    storyDots.forEach((dot, i) => {
-      dot.addEventListener("click", () => {
-        if (storyCards[i]) {
-          storyCards[i].scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
-          setActiveDot(i);
-        }
-      });
-    });
-    if (storiesTrack) {
-      storiesTrack.addEventListener("scroll", () => {
-        const trackCenter = storiesTrack.scrollLeft + storiesTrack.offsetWidth / 2;
+    const initSwipeCarousel = ({ track, itemSelector, dotsContainer, prevBtn, nextBtn }) => {
+      if (!track) return;
+      const items = Array.from(track.querySelectorAll(itemSelector));
+      const dots = dotsContainer ? Array.from(dotsContainer.querySelectorAll(".dot")) : [];
+      let currentIdx = 0;
+
+      const updateControls = (index) => {
+        currentIdx = Math.max(0, Math.min(items.length - 1, index));
+        dots.forEach((dot, i) => {
+          dot.classList.toggle("active", i === currentIdx);
+          dot.setAttribute("aria-pressed", i === currentIdx ? "true" : "false");
+        });
+        if (prevBtn) prevBtn.disabled = currentIdx <= 0;
+        if (nextBtn) nextBtn.disabled = currentIdx >= items.length - 1;
+      };
+
+      const goTo = (index) => {
+        const clamped = Math.max(0, Math.min(items.length - 1, index));
+        const target = items[clamped];
+        if (!target) return;
+        target.scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+        updateControls(clamped);
+      };
+
+      dots.forEach((dot, i) => dot.addEventListener("click", () => goTo(i)));
+      prevBtn?.addEventListener("click", () => goTo(currentIdx - 1));
+      nextBtn?.addEventListener("click", () => goTo(currentIdx + 1));
+
+      track.addEventListener("scroll", () => {
+        const trackCenter = track.scrollLeft + track.offsetWidth / 2;
         let activeIdx = 0, minDist = Infinity;
-        storyCards.forEach((card, i) => {
+        items.forEach((card, i) => {
           const dist = Math.abs(trackCenter - (card.offsetLeft + card.offsetWidth / 2));
           if (dist < minDist) { minDist = dist; activeIdx = i; }
         });
-        setActiveDot(activeIdx);
+        updateControls(activeIdx);
       }, { passive: true });
-    }
+
+      updateControls(0);
+    };
+
+    initSwipeCarousel({
+      track: document.getElementById("storiesTrack"),
+      itemSelector: ".story-card",
+      dotsContainer: document.getElementById("storiesCarouselDots"),
+      prevBtn: document.getElementById("storiesPrevBtn"),
+      nextBtn: document.getElementById("storiesNextBtn")
+    });
+
+    initSwipeCarousel({
+      track: document.querySelector("#products .product-grid"),
+      itemSelector: ".product-card",
+      dotsContainer: document.getElementById("productsCarouselDots"),
+      prevBtn: document.getElementById("productsPrevBtn"),
+      nextBtn: document.getElementById("productsNextBtn")
+    });
 
     const benefitsTrack = document.getElementById("bentoBenefits");
-    const benefitsScrollCue = document.getElementById("benefitsScrollCue");
-    const hepaMobileDetails = document.getElementById("hepaMobileDetails");
-    const updateHepaMobileDetails = () => {
-      if (hepaMobileDetails) hepaMobileDetails.hidden = !mobileBenefitsQuery.matches;
-    };
-    mobileBenefitsQuery.addEventListener("change", updateHepaMobileDetails);
-    updateHepaMobileDetails();
-    if (benefitsTrack && benefitsScrollCue) {
-      const updateBenefitsCue = () => {
-        if (!mobileBenefitsQuery.matches) {
-          benefitsScrollCue.hidden = true;
-          return;
-        }
-        const maxScroll = benefitsTrack.scrollWidth - benefitsTrack.clientWidth;
-        benefitsScrollCue.hidden = maxScroll <= 1;
-        benefitsScrollCue.disabled = benefitsTrack.scrollLeft >= maxScroll - 1;
+    if (benefitsTrack) {
+      const benefitCards = Array.from(benefitsTrack.querySelectorAll(".benefit-card"));
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let benefitsAutoTimer = null;
+
+      const getCurrentBenefitIdx = () => {
+        const left = benefitsTrack.scrollLeft;
+        let closest = 0;
+        let minDiff = Infinity;
+        benefitCards.forEach((card, i) => {
+          const diff = Math.abs(card.offsetLeft - left);
+          if (diff < minDiff) { minDiff = diff; closest = i; }
+        });
+        return closest;
       };
-      benefitsScrollCue.addEventListener("click", () => {
-        if (!mobileBenefitsQuery.matches) return;
-        const card = benefitsTrack.querySelector(".benefit-card");
-        if (!card) return;
-        const gap = parseFloat(getComputedStyle(benefitsTrack).gap) || 0;
-        benefitsTrack.scrollBy({ left: card.getBoundingClientRect().width + gap, behavior: "smooth" });
-      });
-      benefitsTrack.addEventListener("scroll", updateBenefitsCue, { passive: true });
-      window.addEventListener("resize", updateBenefitsCue);
-      mobileBenefitsQuery.addEventListener("change", updateBenefitsCue);
-      updateBenefitsCue();
+
+      const stopBenefitsAuto = () => {
+        if (benefitsAutoTimer) {
+          clearInterval(benefitsAutoTimer);
+          benefitsAutoTimer = null;
+        }
+      };
+
+      const startBenefitsAuto = () => {
+        stopBenefitsAuto();
+        if (!mobileBenefitsQuery.matches || prefersReducedMotion.matches || benefitCards.length <= 1) return;
+        benefitsAutoTimer = setInterval(() => {
+          const maxScroll = benefitsTrack.scrollWidth - benefitsTrack.clientWidth;
+          if (maxScroll <= 1) return;
+          const nextIdx = (getCurrentBenefitIdx() + 1) % benefitCards.length;
+          const target = benefitCards[nextIdx];
+          if (!target) return;
+          benefitsTrack.scrollTo({ left: target.offsetLeft, behavior: "smooth" });
+        }, 2000);
+      };
+
+      benefitsTrack.addEventListener("touchstart", stopBenefitsAuto, { passive: true });
+      benefitsTrack.addEventListener("touchend", startBenefitsAuto, { passive: true });
+      benefitsTrack.addEventListener("pointerdown", stopBenefitsAuto, { passive: true });
+      benefitsTrack.addEventListener("pointerup", startBenefitsAuto, { passive: true });
+      window.addEventListener("resize", startBenefitsAuto);
+      window.addEventListener("load", startBenefitsAuto);
+      mobileBenefitsQuery.addEventListener("change", startBenefitsAuto);
+      prefersReducedMotion.addEventListener("change", startBenefitsAuto);
+      requestAnimationFrame(startBenefitsAuto);
     }
 
-    // Account indicator & Slide-Over Cart Drawer
+    // Slide-Over Cart Drawer
     const CART_KEY = "levoit_cart";
-    const USER_KEY = "levoit_demo_user";
-    const navAccountBtn = document.getElementById("navAccountBtn");
     const navCartBtn = document.getElementById("navCartBtn");
     const cartBadge = document.getElementById("cartBadge");
     const cartBackdrop = document.getElementById("cartBackdrop");
@@ -4754,21 +4744,6 @@
     const getCart = () => {
       const parsed = readJson(CART_KEY, []);
       return Array.isArray(parsed) ? parsed : [];
-    };
-
-    const syncAccountIndicator = () => {
-      if (!navAccountBtn) return;
-      const user = readJson(USER_KEY, null);
-      if (user && (user.name || user.email)) {
-        const first = String(user.name || user.email.split("@")[0]).trim().split(/\s+/)[0];
-        navAccountBtn.classList.add("is-signed-in");
-        navAccountBtn.setAttribute("aria-label", `Account (${first})`);
-        navAccountBtn.setAttribute("title", `Signed in as ${first}`);
-      } else {
-        navAccountBtn.classList.remove("is-signed-in");
-        navAccountBtn.setAttribute("aria-label", "Sign in or Sign up");
-        navAccountBtn.setAttribute("title", "Sign in / Sign up");
-      }
     };
 
     const renderCart = () => {
@@ -4962,10 +4937,8 @@
 
     window.addEventListener("storage", (e) => {
       if (e.key === CART_KEY) renderCart();
-      if (e.key === USER_KEY) syncAccountIndicator();
     });
 
-    syncAccountIndicator();
     renderCart();
 
     if (new URLSearchParams(window.location.search).get("cart") === "open") {
@@ -4973,205 +4946,47 @@
       window.history.replaceState({}, "", window.location.pathname + window.location.hash);
     }
 
-    // Glassmorphic Sign In / Sign Up Modal (temporary preview auth)
-    const authModal = document.getElementById("authModal");
-    const authModalCard = authModal?.querySelector(".auth-modal-card") || null;
-    const closeAuthBtn = document.getElementById("closeAuthModal");
-    const authFormsWrap = document.getElementById("authFormsWrap");
-    const authAccountView = document.getElementById("authAccountView");
-    const tabSignIn = document.getElementById("tabSignIn");
-    const tabSignUp = document.getElementById("tabSignUp");
-    const signInForm = document.getElementById("signInForm");
-    const signUpForm = document.getElementById("signUpForm");
-    const authHeading = document.getElementById("authHeading");
-    const authSubheading = document.getElementById("authSubheading");
-    const authError = document.getElementById("authError");
-    const authNote = document.getElementById("authNote");
-    const authForgotBtn = document.getElementById("authForgotBtn");
-    const authContinueBtn = document.getElementById("authContinueBtn");
-    const authSignOutBtn = document.getElementById("authSignOutBtn");
-    const authAccountAvatar = document.getElementById("authAccountAvatar");
-    const authAccountName = document.getElementById("authAccountName");
-    const authAccountEmail = document.getElementById("authAccountEmail");
-    const authAccountPhone = document.getElementById("authAccountPhone");
-    let lastAuthFocused = null;
+    // Left Call FAB & Glassmorphic Call Modal
+    const callFab = document.getElementById("callFab");
+    const callModal = document.getElementById("callModal");
+    const closeCallBtn = document.getElementById("closeCallModal");
+    const callOkBtn = document.getElementById("callModalOkBtn");
+    let lastCallFocused = null;
 
-    const removeStoredKey = (key) => {
-      try { localStorage.removeItem(key); } catch { }
-    };
-
-    const clearAuthAlerts = () => {
-      if (authError) { authError.textContent = ""; authError.classList.remove("show"); }
-      if (authNote) { authNote.textContent = ""; authNote.classList.remove("show"); }
-    };
-
-    const showAuthError = (text) => {
-      authNote?.classList.remove("show");
-      if (authError) { authError.textContent = text; authError.classList.add("show"); }
-    };
-
-    const showAuthNote = (text) => {
-      authError?.classList.remove("show");
-      if (authNote) { authNote.textContent = text; authNote.classList.add("show"); }
-    };
-
-    const setAuthMode = (mode) => {
-      clearAuthAlerts();
-      const isSignIn = mode === "signin";
-      tabSignIn?.setAttribute("aria-selected", String(isSignIn));
-      tabSignUp?.setAttribute("aria-selected", String(!isSignIn));
-      if (signInForm) signInForm.hidden = !isSignIn;
-      if (signUpForm) signUpForm.hidden = isSignIn;
-      if (authHeading) authHeading.textContent = isSignIn ? "Welcome back" : "Create your account";
-      if (authSubheading) {
-        authSubheading.textContent = isSignIn
-          ? "Sign in to access your Levoit account."
-          : "Sign up for a quick temporary Levoit demo profile.";
-      }
-    };
-
-    const renderAuthState = () => {
-      const user = readJson(USER_KEY, null);
-      if (user && user.email) {
-        const displayName = (user.name || user.email.split("@")[0] || "Member").trim();
-        if (authAccountAvatar) authAccountAvatar.textContent = displayName.charAt(0).toUpperCase();
-        if (authAccountName) authAccountName.textContent = displayName;
-        if (authAccountEmail) authAccountEmail.textContent = user.email;
-        if (authAccountPhone) {
-          authAccountPhone.textContent = user.phone ? `+91 ${user.phone}` : "";
-          authAccountPhone.hidden = !user.phone;
-        }
-        if (authFormsWrap) authFormsWrap.hidden = true;
-        if (authAccountView) authAccountView.hidden = false;
-        authModalCard?.setAttribute("aria-labelledby", "authAccountName");
-      } else {
-        if (authFormsWrap) authFormsWrap.hidden = false;
-        if (authAccountView) authAccountView.hidden = true;
-        authModalCard?.setAttribute("aria-labelledby", "authHeading");
-      }
-      syncAccountIndicator();
-    };
-
-    const openAuthModal = (triggerEl) => {
-      if (!authModal) return;
+    const openCallModal = (triggerEl) => {
+      if (!callModal) return;
       if (navLinks?.classList.contains("open")) closeNav(false);
       if (drawer?.classList.contains("open")) closeDrawer();
       if (cartDrawer?.classList.contains("open")) closeCartDrawer(false);
       if (demoModal?.classList.contains("open")) closeDemoModal();
-      lastAuthFocused = triggerEl || document.activeElement;
-      clearAuthAlerts();
-      renderAuthState();
-      authModal.classList.add("open");
-      authModal.removeAttribute("inert");
-      authModal.setAttribute("aria-hidden", "false");
-      navAccountBtn?.setAttribute("aria-expanded", "true");
+      lastCallFocused = triggerEl || document.activeElement;
+      callModal.classList.add("open");
+      callModal.removeAttribute("inert");
+      callModal.setAttribute("aria-hidden", "false");
+      callFab?.setAttribute("aria-expanded", "true");
       document.body.classList.add("nav-open");
-      if (!authAccountView?.hidden) {
-        authContinueBtn?.focus();
-      } else {
-        (signInForm?.hidden ? document.getElementById("signUpName") : document.getElementById("signInEmail"))?.focus();
-      }
+      callOkBtn?.focus();
     };
 
-    const closeAuthModal = () => {
-      if (!authModal || !authModal.classList.contains("open")) return;
-      authModal.classList.remove("open");
-      authModal.setAttribute("aria-hidden", "true");
-      authModal.setAttribute("inert", "");
-      navAccountBtn?.setAttribute("aria-expanded", "false");
+    const closeCallModal = () => {
+      if (!callModal || !callModal.classList.contains("open")) return;
+      callModal.classList.remove("open");
+      callModal.setAttribute("aria-hidden", "true");
+      callModal.setAttribute("inert", "");
+      callFab?.setAttribute("aria-expanded", "false");
       document.body.classList.remove("nav-open");
-      if (lastAuthFocused && typeof lastAuthFocused.focus === "function") {
-        lastAuthFocused.focus();
+      if (lastCallFocused && typeof lastCallFocused.focus === "function") {
+        lastCallFocused.focus();
       }
     };
 
-    const isValidEmail = (email) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-
-    navAccountBtn?.addEventListener("click", () => {
-      authModal?.classList.contains("open") ? closeAuthModal() : openAuthModal(navAccountBtn);
+    callFab?.addEventListener("click", () => {
+      callModal?.classList.contains("open") ? closeCallModal() : openCallModal(callFab);
     });
-    closeAuthBtn?.addEventListener("click", closeAuthModal);
-    authContinueBtn?.addEventListener("click", closeAuthModal);
-    authModal?.addEventListener("click", (e) => {
-      if (e.target === authModal) closeAuthModal();
-    });
-    tabSignIn?.addEventListener("click", () => setAuthMode("signin"));
-    tabSignUp?.addEventListener("click", () => setAuthMode("signup"));
-    authForgotBtn?.addEventListener("click", () => {
-      showAuthNote("Password reset is disabled in this temporary demo.");
-    });
-
-    authModal?.querySelectorAll(".auth-pw-toggle").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const input = document.getElementById(btn.dataset.target);
-        if (!input) return;
-        const showing = input.type === "text";
-        input.type = showing ? "password" : "text";
-        btn.setAttribute("aria-label", showing ? "Show password" : "Hide password");
-      });
-    });
-
-    signInForm?.addEventListener("submit", (e) => {
-      e.preventDefault();
-      clearAuthAlerts();
-      const email = (document.getElementById("signInEmail")?.value || "").trim();
-      const password = document.getElementById("signInPassword")?.value || "";
-
-      if (!isValidEmail(email)) {
-        showAuthError("Please enter a valid email address.");
-        return;
-      }
-      if (password.length < 6) {
-        showAuthError("Password must be at least 6 characters.");
-        return;
-      }
-
-      const rawName = email.split("@")[0].replace(/[._-]+/g, " ").trim();
-      const formattedName = rawName ? rawName.charAt(0).toUpperCase() + rawName.slice(1) : "Member";
-      writeJson(USER_KEY, { name: formattedName, email, phone: "", signedInAt: Date.now() });
-      signInForm.reset();
-      renderAuthState();
-    });
-
-    signUpForm?.addEventListener("submit", (e) => {
-      e.preventDefault();
-      clearAuthAlerts();
-      const name = (document.getElementById("signUpName")?.value || "").trim();
-      const email = (document.getElementById("signUpEmail")?.value || "").trim();
-      const phone = (document.getElementById("signUpPhone")?.value || "").trim();
-      const password = document.getElementById("signUpPassword")?.value || "";
-      const confirm = document.getElementById("signUpConfirm")?.value || "";
-
-      if (!name) {
-        showAuthError("Please enter your full name.");
-        return;
-      }
-      if (!isValidEmail(email)) {
-        showAuthError("Please enter a valid email address.");
-        return;
-      }
-      if (!/^\d{10}$/.test(phone)) {
-        showAuthError("Please enter a valid 10-digit mobile number.");
-        return;
-      }
-      if (password.length < 6) {
-        showAuthError("Password must be at least 6 characters.");
-        return;
-      }
-      if (password !== confirm) {
-        showAuthError("Passwords do not match.");
-        return;
-      }
-
-      writeJson(USER_KEY, { name, email, phone, signedInAt: Date.now() });
-      signUpForm.reset();
-      renderAuthState();
-    });
-
-    authSignOutBtn?.addEventListener("click", () => {
-      removeStoredKey(USER_KEY);
-      setAuthMode("signin");
-      renderAuthState();
+    closeCallBtn?.addEventListener("click", closeCallModal);
+    callOkBtn?.addEventListener("click", closeCallModal);
+    callModal?.addEventListener("click", (e) => {
+      if (e.target === callModal) closeCallModal();
     });
   </script>
 </body>
