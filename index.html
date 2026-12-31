@@ -11,8 +11,8 @@
   <link rel="dns-prefetch" href="https://levoitindia.in" />
   <link rel="preconnect" href="https://m.media-amazon.com" />
   <link rel="dns-prefetch" href="https://m.media-amazon.com" />
-  <link rel="preload" as="image" type="image/webp" href="images/hero-mob.webp" media="(max-width: 600px)" />
-  <link rel="preload" as="image" type="image/webp" href="images/heroo.webp" media="(min-width: 601px)" />
+  <link rel="preload" as="image" type="image/webp" href="images/hero/hero-mob.webp" media="(max-width: 600px)" />
+  <link rel="preload" as="image" type="image/webp" href="images/hero/heroo.webp" media="(min-width: 601px)" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet" />
   <style>
@@ -332,9 +332,7 @@
 
     /* Glass Card */
     .glass-card {
-      background: var(--glass);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.94);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       box-shadow: 0 8px 24px rgba(17, 17, 17, 0.04);
@@ -346,7 +344,7 @@
       height: calc(100vh - var(--sticky-h));
       height: calc(100dvh - var(--sticky-h));
       min-height: 0;
-      padding: 10px 0;
+      padding: 14px 0;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -358,7 +356,7 @@
       height: 100%;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 14px;
     }
 
     #features .section-head {
@@ -521,28 +519,38 @@
     #products {
       min-height: calc(100vh - var(--sticky-h));
       min-height: calc(100dvh - var(--sticky-h));
-      padding: 16px 0 20px;
+      padding: 0 0 18px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
+    }
+
+    #products .container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
     }
 
     #products .section-head {
-      margin-bottom: 14px;
+      margin: auto 0;
+      padding: 14px 0;
     }
 
     .product-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: 100%;
+      max-width: 940px;
+      margin: 0 auto;
+      gap: 28px;
       align-items: stretch;
     }
 
     .product-card {
-      padding: 14px 16px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
       transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
@@ -553,7 +561,7 @@
 
     .product-media {
       width: 100%;
-      height: clamp(190px, 34dvh, 300px);
+      height: clamp(220px, 39dvh, 340px);
       border-radius: 12px;
       overflow: hidden;
       background: var(--white);
@@ -1016,7 +1024,7 @@
       height: calc(100vh - var(--sticky-h));
       height: calc(100dvh - var(--sticky-h));
       width: 100%;
-      padding: 10px 0 6px;
+      padding: 14px 0 6px;
       margin: 0;
       overflow: hidden;
       background: var(--white);
@@ -1025,7 +1033,7 @@
 
     #hepa-filtration .section-head {
       flex-shrink: 0;
-      margin: 0 auto 10px;
+      margin: 0 auto 14px;
       line-height: normal;
     }
 
@@ -1043,14 +1051,19 @@
     #why-levoit {
       min-height: calc(100vh - var(--sticky-h));
       min-height: calc(100dvh - var(--sticky-h));
-      padding: 12px 0 14px;
+      padding: 20px 0 18px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
+    }
+
+    #why-levoit .container {
+      width: min(var(--max-w), 92%);
     }
 
     #why-levoit .section-head {
-      margin-bottom: 14px;
+      margin: 0 auto 20px;
+      padding: 0;
     }
 
     .why-bento {
@@ -1060,12 +1073,12 @@
     }
 
     .why-card {
-      padding: 14px 16px;
-      min-height: clamp(120px, 16dvh, 162px);
+      padding: 16px 18px;
+      min-height: clamp(134px, 17dvh, 162px);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
+      justify-content: flex-start;
+      gap: 0;
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
@@ -1094,20 +1107,25 @@
 
     .why-num {
       font-size: 1.45rem;
+      line-height: 1.1;
       font-weight: 700;
       color: var(--blue);
       letter-spacing: -0.03em;
+      margin-bottom: 14px;
     }
 
     .why-card h3 {
-      font-size: 1.05rem;
+      font-size: 1.03rem;
+      line-height: 1.25;
       font-weight: 700;
+      margin-bottom: 5px;
     }
 
     .why-card p {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
-      line-height: 1.48;
+      line-height: 1.45;
+      min-height: 2.9em;
     }
 
     /* Inside the Lineup */
@@ -1119,7 +1137,8 @@
     }
 
     #spotlight .section-head {
-      margin-bottom: 12px;
+      margin: auto 0;
+      padding: 12px 0;
     }
 
     .spotlight-stack {
@@ -1135,6 +1154,11 @@
       flex-direction: column;
       justify-content: center;
       scroll-snap-align: start;
+    }
+
+    .spotlight-slide:first-child {
+      padding: 0 0 16px;
+      justify-content: flex-start;
     }
 
     .spotlight-card {
@@ -1457,14 +1481,21 @@
     #stories {
       min-height: calc(100vh - var(--sticky-h));
       min-height: calc(100dvh - var(--sticky-h));
-      padding: 28px 0 18px;
+      padding: 0 0 18px;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
     }
 
+    #stories .container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
     #stories .section-head {
-      margin-bottom: 18px;
+      margin: auto 0;
+      padding: 14px 0;
     }
 
     .stories-track {
@@ -1554,11 +1585,13 @@
     /* FAQs */
     @media (min-width: 601px) {
       #faqs {
-        padding-top: 32px;
+        padding-top: 24px;
+        padding-bottom: 24px;
       }
 
       #faqs .section-head {
-        margin-bottom: 14px;
+        margin: 0 auto 24px;
+        padding: 0;
       }
     }
 
@@ -1653,7 +1686,7 @@
       width: 100%;
       height: calc(100vh - var(--sticky-h));
       height: calc(100dvh - var(--sticky-h));
-      padding: 10px 0 0;
+      padding: 14px 0 0;
       margin: 0;
       overflow: hidden;
       background: var(--white);
@@ -1662,7 +1695,7 @@
 
     #about-us .section-head {
       flex-shrink: 0;
-      margin: 0 auto 10px;
+      margin: 0 auto 14px;
       line-height: normal;
     }
 
@@ -1711,15 +1744,32 @@
     /* Map */
     .map-showcase {
       width: 100%;
+      height: calc(100vh - var(--sticky-h));
+      height: calc(100dvh - var(--sticky-h));
+      padding: 16px 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       margin: 0;
       line-height: 0;
       background: var(--white);
+      overflow: hidden;
       scroll-snap-align: start;
     }
 
+    .map-showcase .responsive-picture {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: min(var(--max-w), 94%);
+      height: 100%;
+    }
+
     .map-showcase img {
+      display: block;
       width: 100%;
-      max-height: 58dvh;
+      max-width: 100%;
+      max-height: 100%;
       height: auto;
       object-fit: contain;
       margin: 0 auto;
@@ -1729,77 +1779,116 @@
     .footer {
       background: var(--black);
       color: rgba(255, 255, 255, 0.78);
-      padding: 18px 0 14px;
+      padding: 18px 0 10px;
     }
 
     .footer-grid {
       display: grid;
-      grid-template-columns: 1.5fr 1fr 1fr 1.25fr;
-      gap: 20px;
-      padding-bottom: 16px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      align-items: stretch;
+      justify-items: center;
+      padding-bottom: 14px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
     .footer-brand img {
-      height: 26px;
+      height: 44px;
       width: auto;
       object-fit: contain;
       filter: brightness(0) invert(1);
-      margin-bottom: 12px;
     }
 
-    .footer-brand p {
-      font-size: 0.88rem;
-      line-height: 1.6;
-      max-width: 280px;
-      color: rgba(255, 255, 255, 0.72);
+    .footer-contact-list {
+      display: grid;
+      gap: 7px;
+    }
+
+    .footer-contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.83rem;
+      line-height: 1.25;
+      color: var(--white);
+      white-space: nowrap;
+    }
+
+    .footer-contact-item:hover {
+      color: var(--blue);
+    }
+
+    .footer-contact-item .social-btn {
+      flex: 0 0 30px;
+      width: 30px;
+      height: 30px;
+    }
+
+    .footer-contact-item .social-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .footer-contact-item .fc-label {
+      color: var(--blue);
+      font-weight: 600;
+    }
+
+    .footer-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .footer-col h4 {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--white);
-      margin-bottom: 8px;
+      margin: 0 0 8px;
     }
 
     .footer-col ul {
       list-style: none;
       display: grid;
-      gap: 5px;
-      font-size: 0.88rem;
+      gap: 4px;
+      font-size: 0.84rem;
     }
 
     .footer-col a:hover {
       color: var(--blue);
     }
 
-    .footer-contact p {
-      font-size: 0.88rem;
-      margin-bottom: 4px;
-    }
-
-    .footer-contact span {
-      color: var(--blue);
-      font-weight: 600;
-    }
-
     .social-row {
       display: flex;
-      gap: 10px;
+      align-items: center;
+      gap: 8px;
       margin-top: 8px;
     }
 
     .social-btn {
-      width: 34px;
-      height: 34px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.24);
       display: grid;
       place-items: center;
       color: var(--white);
-      transition: all 0.2s ease;
+      transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+    }
+
+    .social-btn svg {
+      width: 14px;
+      height: 14px;
     }
 
     .social-btn:hover {
@@ -1809,20 +1898,23 @@
     }
 
     .footer-bottom {
-      padding-top: 12px;
+      padding: 10px 0 0;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
-      gap: 12px;
-      font-size: 0.82rem;
-      color: rgba(255, 255, 255, 0.58);
+      text-align: center;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.65);
     }
 
-    .footer-policy {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
+    .footer-bottom a {
+      color: var(--white);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .footer-bottom a:hover {
+      color: var(--blue);
     }
 
     .footer-policy a:hover {
@@ -2039,6 +2131,7 @@
       flex-direction: column;
       align-items: flex-end;
       gap: 10px;
+      pointer-events: none;
     }
 
     .enquiry-drawer {
@@ -2134,6 +2227,7 @@
     .help-fab {
       width: 50px;
       height: 50px;
+      pointer-events: auto;
       border-radius: 50%;
       border: 1px solid rgba(255, 255, 255, 0.6);
       background: var(--blue);
@@ -2210,7 +2304,8 @@
 
     .modal-card.is-confirmed .modal-badge-row,
     .modal-card.is-confirmed #demoModalTitle,
-    .modal-card.is-confirmed .modal-subtitle {
+    .modal-card.is-confirmed .modal-subtitle,
+    .modal-card.is-confirmed .modal-close {
       display: none;
     }
 
@@ -2377,6 +2472,15 @@
       color: #B91C1C;
       font-size: 0.86rem;
       font-weight: 600;
+    }
+
+    .phone-field-error {
+      display: none;
+      margin: 2px 0 0;
+      color: #B91C1C;
+      font-size: 0.78rem;
+      font-weight: 600;
+      line-height: 1.3;
     }
 
     /* 2s 3D Calendar Confirmation Animation */
@@ -2978,7 +3082,6 @@
         padding-bottom: var(--sticky-h);
       }
 
-      .glass-card,
       .sticky-footer,
       .enquiry-drawer {
         backdrop-filter: blur(10px);
@@ -3135,7 +3238,8 @@
       }
 
       #products .section-head {
-        margin-bottom: 12px;
+        margin: 0 0 12px;
+        padding: 0;
       }
 
       .product-card {
@@ -3179,6 +3283,16 @@
         padding: 0;
       }
 
+      .map-showcase {
+        height: auto;
+        padding: 12px 0;
+      }
+
+      .map-showcase .responsive-picture {
+        width: 100%;
+        height: auto;
+      }
+
       .map-showcase img {
         width: 100%;
         height: auto;
@@ -3187,7 +3301,8 @@
       }
 
       #spotlight .section-head {
-        margin-bottom: 12px;
+        margin: 0 0 12px;
+        padding: 0;
       }
 
       .spotlight-slide {
@@ -3256,7 +3371,8 @@
       }
 
       #why-levoit .section-head {
-        margin-bottom: 14px;
+        margin: 0 0 14px;
+        padding: 0;
       }
 
       .why-bento {
@@ -3308,8 +3424,14 @@
       }
 
       .footer-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        justify-items: center;
+      }
+
+      .footer-brand {
+        grid-column: 1 / -1;
+        align-items: center;
       }
 
       #stories {
@@ -3318,7 +3440,8 @@
       }
 
       #stories .section-head {
-        margin-bottom: 10px;
+        margin: 0 0 10px;
+        padding: 0;
       }
 
       .stories-track {
@@ -3457,7 +3580,7 @@
         <ul class="nav-drawer-list">
           <li><a href="#top" class="active">Home</a></li>
           <li><a href="#products">Products</a></li>
-          <li><a href="#spotlight">Accessories</a></li>
+          <li><a href="#spotlight">Filters</a></li>
           <li><a href="#faqs">Warranty</a></li>
           <li><a href="#store-map">Visit a Store</a></li>
         </ul>
@@ -3481,9 +3604,9 @@
   <section class="hero" id="top">
     <div class="hero-media">
       <picture class="responsive-picture">
-        <source media="(max-width: 600px)" srcset="images/hero-mob.webp" width="900" height="1200" />
-        <img src="images/heroo.webp" alt="Levoit Air Purifier Banner" width="1920" height="599" fetchpriority="high"
-          decoding="sync" />
+        <source media="(max-width: 600px)" srcset="images/hero/hero-mob.webp" width="900" height="1200" />
+        <img src="images/hero/heroo.webp" alt="Levoit Air Purifier Banner" width="1920" height="599"
+          fetchpriority="high" decoding="sync" />
       </picture>
     </div>
   </section>
@@ -3506,7 +3629,7 @@
         </div>
         <div class="stat-box">
           <div class="stat-val">35+ years</div>
-          <div class="stat-lbl"><strong>Of Expertise</strong></div>
+          <div class="stat-lbl"><strong>Expert in Aircare</strong></div>
         </div>
       </div>
     </div>
@@ -3516,13 +3639,13 @@
   <section class="section" id="features">
     <div class="container">
       <div class="section-head">
-        <h2>Built for Indian air</h2>
+        <h2>Built for Indian Homes</h2>
       </div>
 
       <div class="bento-features">
         <article class="glass-card feature-card tall">
           <div class="bento-media">
-            <img src="images/build3.webp" alt="3-stage HEPA filtration technology" width="864" height="1152"
+            <img src="images/hero/build3.webp" alt="3-stage HEPA filtration technology" width="864" height="1152"
               loading="lazy" decoding="async" />
           </div>
           <div class="card-overlay">
@@ -3536,20 +3659,20 @@
         <div class="bento-right">
           <article class="glass-card feature-card">
             <div class="bento-media">
-              <img src="images/build2.webp" alt="Indoor air quality monitoring" width="1000" height="563" loading="lazy"
-                decoding="async" />
+              <img src="images/hero/build2.webp" alt="Indoor air quality monitoring" width="1000" height="563"
+                loading="lazy" decoding="async" />
             </div>
             <div class="card-overlay">
               <div class="feature-head">
-                <h2>Live PM2.5 Auto-Sense</h2>
-                <span class="metric">AirSight™ Plus</span>
+                <h2>Smart Touch Control</h2>
+                <span class="metric">Timer &amp; Lock</span>
               </div>
             </div>
           </article>
 
           <article class="glass-card feature-card">
             <div class="bento-media">
-              <img src="images/build1.webp" alt="Levoit QuietKEAP sleep filtration" width="1000" height="563"
+              <img src="images/hero/build1.webp" alt="Levoit QuietKEAP sleep filtration" width="1000" height="563"
                 loading="lazy" decoding="async" />
             </div>
             <div class="card-overlay">
@@ -3566,7 +3689,7 @@
         <div class="bento-benefits" id="bentoBenefits">
           <div class="glass-card benefit-card">
             <div class="benefit-media">
-              <img src="images/build4.webp" alt="Allergen relief at home" width="1000" height="750" loading="lazy"
+              <img src="images/hero/build4.webp" alt="Allergen relief at home" width="1000" height="750" loading="lazy"
                 decoding="async" />
             </div>
             <div class="card-overlay">
@@ -3577,8 +3700,8 @@
 
           <div class="glass-card benefit-card">
             <div class="benefit-media">
-              <img src="images/build5.webp" alt="Pet-friendly air purification" width="1000" height="750" loading="lazy"
-                decoding="async" />
+              <img src="images/hero/build5.webp" alt="Pet-friendly air purification" width="1000" height="750"
+                loading="lazy" decoding="async" />
             </div>
             <div class="card-overlay">
               <span class="benefit-stat">Pet Friendly</span>
@@ -3588,8 +3711,8 @@
 
           <div class="glass-card benefit-card">
             <div class="benefit-media">
-              <img src="images/build6.webp" alt="Home AQI and easy control" width="1000" height="750" loading="lazy"
-                decoding="async" />
+              <img src="images/hero/build6.webp" alt="Home AQI and easy control" width="1000" height="750"
+                loading="lazy" decoding="async" />
             </div>
             <div class="card-overlay">
               <span class="benefit-stat">Plug &amp; Play</span>
@@ -3605,7 +3728,7 @@
   <section class="section" id="products">
     <div class="container">
       <div class="section-head">
-        <h2>Our Products</h2>
+        <h2>Explore Products</h2>
       </div>
 
       <div class="product-grid">
@@ -3628,7 +3751,7 @@
               <button type="button" class="btn btn-demo add-to-cart" data-id="core-mini" data-product="Core Mini"
                 data-price="5999" data-image="https://m.media-amazon.com/images/I/61qe7hzT8SL._SL250_.jpg">Add to
                 Cart</button>
-              <a href="https://levoitindia.in/levoit-core-mini" class="btn btn-outline">View Details</a>
+              <a href="core-mini.html" class="btn btn-outline">View Details</a>
             </div>
           </div>
         </article>
@@ -3654,31 +3777,7 @@
                 data-price="10999"
                 data-image="https://levoitindia.in/images/products/levoit-300/Core-300-Main.jpg?ver=1">Add to
                 Cart</button>
-              <a href="https://levoitindia.in/levoit-300" class="btn btn-outline">View Details</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="glass-card product-card">
-          <div class="product-media"><img src="https://levoitindia.in/images/products/levoit-300S/Levoit-300S-01.jpg"
-              alt="Levoit Core 300S" loading="lazy" decoding="async" /></div>
-          <div class="product-info">
-            <h3>Core 300S</h3>
-          </div>
-          <div class="price-grid">
-            <div class="price-item"><span class="price-label">MRP</span><span class="price-mrp">₹17,999*</span></div>
-            <div class="price-item"><span class="price-label">Online Price</span><span
-                class="price-online">₹13,999*</span></div>
-            <span class="price-save">Save ₹4,000</span>
-          </div>
-          <div class="btn-group">
-            <button type="button" class="btn btn-primary btn-demo" data-product="Core 300S" data-intent="Demo">Book a
-              Demo</button>
-            <div class="btn-row">
-              <button type="button" class="btn btn-demo add-to-cart" data-id="core-300s" data-product="Core 300S"
-                data-price="13999"
-                data-image="https://levoitindia.in/images/products/levoit-300S/Levoit-300S-01.jpg">Add to Cart</button>
-              <a href="https://levoitindia.in/levoit-300s" class="btn btn-outline">View Details</a>
+              <a href="core-300.html" class="btn btn-outline">View Details</a>
             </div>
           </div>
         </article>
@@ -3692,8 +3791,8 @@
       <h2>3-Stage HEPA Filtration</h2>
     </div>
     <picture class="responsive-picture">
-      <source media="(max-width: 600px)" srcset="images/features.webp" width="900" height="1200" />
-      <img src="images/hepa.webp" alt="3-Stage HEPA Filtration — Pre-Filter, H13 True HEPA, and Activated Carbon"
+      <source media="(max-width: 600px)" srcset="images/hero/features.webp" width="900" height="1200" />
+      <img src="images/hero/hepa.webp" alt="3-Stage HEPA Filtration — Pre-Filter, H13 True HEPA, and Activated Carbon"
         width="1576" height="608" loading="lazy" decoding="async" />
     </picture>
   </section>
@@ -3707,56 +3806,59 @@
       <div class="why-bento">
         <div class="glass-card why-card span-2 dark"><span class="why-num">0% Ozone</span>
           <div>
-            <h3>Pure filtration, no hidden byproducts</h3>
-            <p>No UV-C lamps or ionizers releasing trace ozone—just mechanical True HEPA and carbon.</p>
+            <h3>Safe, pure air for your family</h3>
+            <p>No harmful gases or harsh lights inside—just simple True HEPA and carbon filters that keep home air fresh
+              and safe every day.</p>
           </div>
         </div>
         <div class="glass-card why-card accent"><span class="why-num">360°</span>
           <div>
-            <h3>VortexAir™ Intake</h3>
-            <p>Pulls stale air from every angle so corners stay fresh, not just beside the unit.</p>
+            <h3>Cleans every corner</h3>
+            <p>Pulls dusty air from all sides so the whole room feels fresh.</p>
           </div>
         </div>
         <div class="glass-card why-card"><span class="why-num">22–24 dB</span>
           <div>
-            <h3>Sleep-first acoustics</h3>
-            <p>Quieter than a soft whisper alongside ceiling fans and bedroom ACs.</p>
+            <h3>Soft, quiet sleep</h3>
+            <p>Runs softer than a whisper beside your bedroom fan or AC.</p>
           </div>
         </div>
         <div class="glass-card why-card"><span class="why-num">60 Sec</span>
           <div>
-            <h3>Twist-off filter swaps</h3>
-            <p>No tools or clips—twist open the base, swap in a genuine filter, and twist back.</p>
+            <h3>Easy filter change</h3>
+            <p>Just twist the bottom cover, drop in a new filter, and close.</p>
           </div>
         </div>
         <div class="glass-card why-card span-2"><span class="why-num">Display Off</span>
           <div>
-            <h3>Zero clutter, lights-off comfort</h3>
-            <p>One-tap display off with Sleep Mode, 2/4/8 hr timers, and child lock for undisturbed nights. Its compact bedside footprint keeps controls clutter-free so bedrooms stay calm and pitch-dark.</p>
+            <h3>Dark, peaceful nights</h3>
+            <p>Switch off all lights in one tap with Sleep Mode, handy auto-off timers, and child lock so nothing
+              disturbs your rest.</p>
           </div>
         </div>
-        <div class="glass-card why-card accent"><span class="why-num">VeSync</span>
+        <div class="glass-card why-card accent"><span class="why-num">Check Filter</span>
           <div>
-            <h3>Real filter life tracking</h3>
-            <p>Tracks remaining percentage and schedules runs around peak traffic or cooking hours.</p>
+            <h3>Helpful reminder</h3>
+            <p>A gentle light tells you when it is time for a new filter.</p>
           </div>
         </div>
         <div class="glass-card why-card accent"><span class="why-num">99.97%</span>
           <div>
-            <h3>H13 True HEPA capture</h3>
-            <p>Traps fine PM2.5, dust, smoke, pollen, and pet dander down to 0.3 microns.</p>
+            <h3>Traps fine dust</h3>
+            <p>Catches smoke, dust, pollen, and pet hair with True HEPA care.</p>
           </div>
         </div>
-        <div class="glass-card why-card"><span class="why-num">AirSight™</span>
+        <div class="glass-card why-card"><span class="why-num">141 CFM</span>
           <div>
-            <h3>Live PM2.5 auto-sensing</h3>
-            <p>Reads indoor air in real time and adjusts fan speed automatically on Core 300S.</p>
+            <h3>Fresh rooms faster</h3>
+            <p>Cleans everyday bedrooms up to 222 sq. ft. smoothly with Core 300.</p>
           </div>
         </div>
-        <div class="glass-card why-card span-2 dark why-feature-full"><span class="why-num">2+ Yrs</span>
+        <div class="glass-card why-card span-2 dark why-feature-full"><span class="why-num">2+ Years</span>
           <div>
-            <h3>Official India warranty &amp; doorstep care</h3>
-            <p>Protected by genuine replacement filters, toll-free India support (1800 313 7163), and PAN India doorstep home service.</p>
+            <h3>India warranty &amp; doorstep help</h3>
+            <p>Enjoy genuine filters, friendly toll-free help on 1800 313 7163, and easy doorstep service across India
+              whenever you need support.</p>
           </div>
         </div>
       </div>
@@ -3769,83 +3871,81 @@
       <div class="spotlight-stack">
         <div class="spotlight-slide">
           <div class="section-head">
-            <h2>Inside the lineup</h2>
+            <h2>Choose as per your need</h2>
           </div>
           <article class="glass-card spotlight-card">
-          <div class="spotlight-media"><img src="images/core-mini.webp" alt="Levoit Core Mini filter technology"
-              width="1000" height="1000" loading="lazy" decoding="async" /></div>
-          <div class="spotlight-body">
-            <div class="spotlight-copy">
-              <span class="spotlight-kicker">Core Mini</span>
-              <h3>Built for desks, not floor space</h3>
-              <p>Compact personal filtration tailored for study corners, nightstands, and work-from-home setups.</p>
+            <div class="spotlight-media"><img src="images/hero/core-mini.webp" alt="Levoit Core Mini filter technology"
+                width="1000" height="1000" loading="lazy" decoding="async" /></div>
+            <div class="spotlight-body">
+              <div class="spotlight-copy">
+                <span class="spotlight-kicker">Core Mini</span>
+                <h3>Built for desks, not floor space</h3>
+                <p>Compact personal filtration tailored for study corners, nightstands, and work-from-home setups.</p>
+              </div>
+              <div class="spec-pills">
+                <div class="spec-pill">
+                  <strong>3-Stage Personal Filter</strong>
+                  <span>Captures dust, lint, smoke, and stale odors nearby</span>
+                </div>
+                <div class="spec-pill">
+                  <strong>Built-in Aroma Pad</strong>
+                  <span>Add essential oils for light, fresh airflow</span>
+                </div>
+                <div class="spec-pill">
+                  <strong>One-Button Controls</strong>
+                  <span>Switch fan speeds and night glow in one tap</span>
+                </div>
+                <div class="spec-pill">
+                  <strong>Whisper-Quiet Desk Use</strong>
+                  <span>Stays subtle during calls, reading, or sleep</span>
+                </div>
+              </div>
+              <div class="spotlight-meta">2+ Yr Official Warranty · Genuine Filters · PAN India Support</div>
+              <div class="spotlight-actions">
+                <button type="button" class="btn btn-primary btn-demo" data-product="Core Mini" data-intent="Demo">Book
+                  Free Demo</button>
+                <a href="core-mini.html" class="btn btn-outline">View Product</a>
+              </div>
             </div>
-            <div class="spec-pills">
-              <div class="spec-pill">
-                <strong>3-Stage Personal Filter</strong>
-                <span>Captures dust, lint, smoke, and stale odors nearby</span>
-              </div>
-              <div class="spec-pill">
-                <strong>Built-in Aroma Pad</strong>
-                <span>Add essential oils for light, fresh airflow</span>
-              </div>
-              <div class="spec-pill">
-                <strong>One-Button Controls</strong>
-                <span>Switch fan speeds and night glow in one tap</span>
-              </div>
-              <div class="spec-pill">
-                <strong>Whisper-Quiet Desk Use</strong>
-                <span>Stays subtle during calls, reading, or sleep</span>
-              </div>
-            </div>
-            <div class="spotlight-meta">2+ Yr Official Warranty · Genuine Filters · PAN India Support</div>
-            <div class="spotlight-actions">
-              <button type="button" class="btn btn-primary open-enquiry" data-product="Core Mini"
-                data-intent="Offer Price">Get Offer Price</button>
-              <button type="button" class="btn btn-demo" data-product="Core Mini" data-intent="Demo">Book a
-                Demo</button>
-            </div>
-          </div>
-        </article>
+          </article>
         </div>
 
         <div class="spotlight-slide">
-        <article class="glass-card spotlight-card spotlight-card-reverse">
-          <div class="spotlight-media"><img src="images/core-300.webp" alt="Levoit Core 300 bedroom performance"
-              width="1000" height="1000" loading="lazy" decoding="async" /></div>
-          <div class="spotlight-body">
-            <div class="spotlight-copy">
-              <span class="spotlight-kicker">Core 300</span>
-              <h3>Quiet power for full-night sleep</h3>
-              <p>Balanced bedroom airflow built to handle daily dust, pet dander, and city haze overnight.</p>
+          <article class="glass-card spotlight-card spotlight-card-reverse">
+            <div class="spotlight-media"><img src="images/hero/core-300.webp" alt="Levoit Core 300 bedroom performance"
+                width="1000" height="1000" loading="lazy" decoding="async" /></div>
+            <div class="spotlight-body">
+              <div class="spotlight-copy">
+                <span class="spotlight-kicker">Core 300</span>
+                <h3>Quiet power for full-night sleep</h3>
+                <p>Balanced bedroom airflow built to handle daily dust, pet dander, and city haze overnight.</p>
+              </div>
+              <div class="spec-pills">
+                <div class="spec-pill">
+                  <strong>360° VortexAir™ Intake</strong>
+                  <span>Draws stale air evenly from every side of the room</span>
+                </div>
+                <div class="spec-pill">
+                  <strong>~24 dB QuietKEAP™</strong>
+                  <span>Display-off Sleep Mode for uninterrupted rest</span>
+                </div>
+                <div class="spec-pill">
+                  <strong>True HEPA + Carbon</strong>
+                  <span>Targets PM2.5, pollen, smoke, and cooking odors</span>
+                </div>
+                <div class="spec-pill">
+                  <strong>Timer &amp; Child Lock</strong>
+                  <span>Set 2/4/6/8 hr auto-off with worry-free touch lock</span>
+                </div>
+              </div>
+              <div class="spotlight-meta">2+ Yr Official Warranty · Genuine Filters · PAN India Support</div>
+              <div class="spotlight-actions">
+                <button type="button" class="btn btn-primary btn-demo" data-product="Core 300" data-intent="Demo">Book
+                  Free Demo</button>
+                <a href="core-300.html" class="btn btn-outline">View Product</a>
+              </div>
             </div>
-            <div class="spec-pills">
-              <div class="spec-pill">
-                <strong>360° VortexAir™ Intake</strong>
-                <span>Draws stale air evenly from every side of the room</span>
-              </div>
-              <div class="spec-pill">
-                <strong>~24 dB QuietKEAP™</strong>
-                <span>Display-off Sleep Mode for uninterrupted rest</span>
-              </div>
-              <div class="spec-pill">
-                <strong>True HEPA + Carbon</strong>
-                <span>Targets PM2.5, pollen, smoke, and cooking odors</span>
-              </div>
-              <div class="spec-pill">
-                <strong>Timer &amp; Child Lock</strong>
-                <span>Set 2/4/8 hr auto-off with worry-free touch lock</span>
-              </div>
-            </div>
-            <div class="spotlight-meta">2+ Yr Official Warranty · Genuine Filters · PAN India Support</div>
-            <div class="spotlight-actions">
-              <button type="button" class="btn btn-primary open-enquiry" data-product="Core 300"
-                data-intent="Offer Price">Get Offer Price</button>
-              <button type="button" class="btn btn-demo" data-product="Core 300" data-intent="Demo">Book a
-                Demo</button>
-            </div>
-          </div>
-        </article>
+          </article>
         </div>
       </div>
     </div>
@@ -3861,7 +3961,7 @@
         <div class="product-illustration-wrapper">
           <div class="floating-product">
             <span class="airflow-glow" aria-hidden="true"></span>
-            <img src="images/quick-comp.webp" alt="Levoit Core 300 Air Purifier" class="product-image" width="700"
+            <img src="images/hero/quick-comp.webp" alt="Levoit Core 300 Air Purifier" class="product-image" width="700"
               height="700" loading="lazy" decoding="async" />
           </div>
         </div>
@@ -3930,8 +4030,8 @@
     </div>
     <div class="about-media">
       <picture class="responsive-picture">
-        <source media="(max-width: 600px)" srcset="images/about-us-mob.webp" width="756" height="1344" />
-        <img src="images/about-us.webp" alt="About Levoit — Global air-care innovation adapted for Indian homes"
+        <source media="(max-width: 600px)" srcset="images/hero/about-us-mob.webp" width="756" height="1344" />
+        <img src="images/hero/about-us.webp" alt="About Levoit — Global air-care innovation adapted for Indian homes"
           width="1344" height="538" loading="lazy" decoding="async" />
       </picture>
     </div>
@@ -3974,8 +4074,8 @@
           </div>
         </div>
         <div class="story-card">
-          <div class="story-media"><img src="https://levoitindia.in/images/products/levoit-300S/Levoit-300S-01.jpg"
-              alt="Smart Study Corner" loading="lazy" decoding="async" /></div>
+          <div class="story-media"><img src="images/products/c300-front.webp" alt="Smart Study Corner" loading="lazy"
+              decoding="async" /></div>
           <div class="story-caption">
             <h4>Smart Study Corner</h4>
           </div>
@@ -3992,6 +4092,15 @@
     </div>
   </section>
 
+  <!-- Map -->
+  <section class="map-showcase" id="store-map">
+    <picture class="responsive-picture">
+      <source media="(max-width: 600px)" srcset="https://levoitindia.in/images/Homepage/07-Desktop-Map-m.jpg" />
+      <img src="images/hero/map.jpg" alt="Levoit India Store Map" width="1571" height="600" loading="lazy"
+        decoding="async" />
+    </picture>
+  </section>
+
   <!-- Accessible Hover + Click/Focus FAQs -->
   <section class="section" id="faqs">
     <div class="container">
@@ -4003,7 +4112,7 @@
             filter in India?</button>
           <div class="faq-collapse">
             <div class="faq-inner">
-              <div class="faq-a">Typically every 6–8 months for Core 300 and Core 300S, and about 4–6 months for Core
+              <div class="faq-a">Typically every 6–8 months for Core 300, and about 4–6 months for Core
                 Mini, depending on dust levels, AQI spikes, and daily runtime.</div>
             </div>
           </div>
@@ -4027,11 +4136,12 @@
           </div>
         </div>
         <div class="faq-card"><button type="button" class="faq-q" aria-expanded="false">What is the difference between
-            Core 300 and Core 300S?</button>
+            Core Mini and Core 300?</button>
           <div class="faq-collapse">
             <div class="faq-inner">
-              <div class="faq-a">Core 300S adds the AirSight™ Plus laser dust sensor, color-coded air quality ring, Auto
-                Mode, and VeSync app control over the standard Core 300.</div>
+              <div class="faq-a">Core Mini is compact for desks and nightstands with a built-in aroma pad. Core 300 is
+                built for full bedrooms with 3-stage H13 True HEPA filtration, 141 CFM airflow, timer, and Child Lock.
+              </div>
             </div>
           </div>
         </div>
@@ -4040,7 +4150,7 @@
           <div class="faq-collapse">
             <div class="faq-inner">
               <div class="faq-a">Yes for small personal spaces like desks or bedside zones. For full bedrooms or heavier
-                dust, Core 300 or Core 300S is a better fit.</div>
+                dust, Core 300 is a better fit.</div>
             </div>
           </div>
         </div>
@@ -4053,68 +4163,89 @@
             </div>
           </div>
         </div>
+        <div class="faq-card"><button type="button" class="faq-q" aria-expanded="false">Does it use a lot of
+            electricity if I keep it on?</button>
+          <div class="faq-collapse">
+            <div class="faq-inner">
+              <div class="faq-a">No. Core Mini uses only up to 7W and Core 300 uses around 45W at full speed—very gentle
+                on your monthly electricity bill, even when run overnight.</div>
+            </div>
+          </div>
+        </div>
+        <div class="faq-card"><button type="button" class="faq-q" aria-expanded="false">What warranty and service
+            support do I get in India?</button>
+          <div class="faq-collapse">
+            <div class="faq-inner">
+              <div class="faq-a">Every purifier comes with 2+ years of official India warranty, genuine replacement
+                filters, toll-free help on 1800 313 7163, and doorstep service across India.</div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-  </section>
-
-  <!-- Map -->
-  <section class="map-showcase" id="store-map">
-    <picture class="responsive-picture">
-      <source media="(max-width: 600px)" srcset="https://levoitindia.in/images/Homepage/07-Desktop-Map-m.jpg" />
-      <img src="https://levoitindia.in/images/Homepage/07-Desktop-Map.jpg" alt="Levoit India Store Map" loading="lazy"
-        decoding="async" />
-    </picture>
   </section>
 
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
       <div class="footer-grid">
-        <div class="footer-brand"><img src="https://levoitindia.in/images/logo.png" alt="Levoit India" loading="lazy"
-            decoding="async" />
-          <p>Bringing quiet, ozone-free True HEPA air purification to modern homes across India.</p>
+        <div class="footer-brand">
+          <img src="https://levoitindia.in/images/logo.png" alt="Levoit India" loading="lazy" decoding="async" />
+          <div class="footer-contact-list">
+            <a href="tel:18003137163" class="footer-contact-item">
+              <span class="social-btn" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+              </span>
+              <span><span class="fc-label">Toll-Free:</span> 1800 313 7163</span>
+            </a>
+            <a href="mailto:support@levoitindia.in" class="footer-contact-item">
+              <span class="social-btn" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+              </span>
+              <span><span class="fc-label">Email:</span> support@levoitindia.in</span>
+            </a>
+          </div>
         </div>
         <div class="footer-col">
           <h4>Quick Links</h4>
           <ul>
             <li><a href="#top">Home</a></li>
-            <li><a href="#spotlight">Showcase</a></li>
-            <li><a href="#compare">Compare Models</a></li>
-            <li><a href="#faqs">FAQs</a></li>
+            <li><a href="#store-map">Visit a Store</a></li>
+            <li><a href="#faqs">Register Warranty</a></li>
+            <li><a href="#faqs">Customer Policy</a></li>
           </ul>
         </div>
         <div class="footer-col">
           <h4>Products</h4>
           <ul>
-            <li><a href="#products">Core Mini</a></li>
-            <li><a href="#products">Core 300</a></li>
-            <li><a href="#products">Core 300S</a></li>
-            <li><a href="#compare">All Air Purifiers</a></li>
+            <li><a href="core-mini.html">Core Mini</a></li>
+            <li><a href="core-300.html">Core 300</a></li>
+            <li><a href="#hepa-filtration">Filters</a></li>
           </ul>
-        </div>
-        <div class="footer-col footer-contact">
-          <h4>Contact Us</h4>
-          <p>Questions or store pricing? Reach our official India team.</p>
-          <p><span>Toll-Free:</span> <a href="tel:18003137163">1800 313 7163</a></p>
-          <p><span>Email:</span> <a href="mailto:support@levoitindia.in">support@levoitindia.in</a></p>
           <div class="social-row">
-            <a href="tel:18003137163" class="social-btn" aria-label="Call"><svg width="15" height="15"
-                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path
-                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-              </svg></a>
-            <a href="mailto:support@levoitindia.in" class="social-btn" aria-label="Email"><svg width="15" height="15"
-                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect width="20" height="16" x="2" y="4" rx="2" />
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-              </svg></a>
+            <a href="#" class="social-btn" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="14" rx="4" />
+                <polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
           </div>
         </div>
       </div>
       <div class="footer-bottom">
-        <div>© 2026 Levoit India. All rights reserved.</div>
-        <div class="footer-policy"><a href="#faqs">Warranty Policy</a><a href="#faqs">Privacy Policy</a><a
-            href="#faqs">Terms &amp; Conditions</a></div>
+        <div>&copy; <a href="https://frootleindia.com/" target="_blank" rel="noopener noreferrer">Frootle India Pvt Ltd</a></div>
       </div>
     </div>
   </footer>
@@ -4194,7 +4325,7 @@
       </div>
       <h3 id="demoModalTitle">Book Your Product Demo</h3>
       <p class="modal-subtitle">Experience live hands-on demonstration and expert consultation for your home.</p>
-      <form class="demo-form" id="demoForm">
+      <form class="demo-form" id="demoForm" novalidate>
         <input type="hidden" name="product" id="demoProduct" value="" />
         <div class="demo-field-group">
           <label for="demoFullName">Full Name</label>
@@ -4208,6 +4339,7 @@
             <input id="demoContact" type="tel" name="contact" placeholder="9876543210" inputmode="numeric"
               pattern="[0-9]{10}" maxlength="10" required />
           </div>
+          <p class="phone-field-error" id="demoPhoneError" role="alert"></p>
         </div>
         <div class="demo-field-group">
           <label for="demoCity">City / Preferred Location</label>
@@ -4274,10 +4406,6 @@
           </div>
         </div>
         <h4 class="cal-title" id="demoConfirmedTitle">Booking Confirmed</h4>
-        <div id="demoMsg" class="enquiry-msg cal-msg">
-          <span class="cal-detail-name" id="demoConfirmName"></span>
-          <span class="cal-detail-meta" id="demoConfirmMeta"></span>
-        </div>
         <button type="button" class="cal-done-btn" id="demoDoneBtn">Done</button>
       </div>
     </div>
@@ -4324,8 +4452,6 @@
     const closeDemoBtn = document.getElementById("closeDemoModal");
     const demoDoneBtn = document.getElementById("demoDoneBtn");
     const demoForm = document.getElementById("demoForm");
-    const demoConfirmName = document.getElementById("demoConfirmName");
-    const demoConfirmMeta = document.getElementById("demoConfirmMeta");
     const demoErrorMsg = document.getElementById("demoErrorMsg");
     const demoSentState = document.getElementById("demoSentState");
     const demoProductInput = document.getElementById("demoProduct");
@@ -4399,15 +4525,39 @@
       clearDemoSequence();
       demoModalCard?.classList.remove("is-confirmed");
       demoModalCard?.setAttribute("aria-labelledby", "demoModalTitle");
-      if (demoConfirmName) demoConfirmName.textContent = "";
-      if (demoConfirmMeta) demoConfirmMeta.textContent = "";
       if (demoErrorMsg) {
         demoErrorMsg.textContent = "";
         demoErrorMsg.style.display = "none";
       }
+      if (demoPhoneError) {
+        demoPhoneError.textContent = "";
+        demoPhoneError.style.display = "none";
+      }
       if (demoSubmitBtn) demoSubmitBtn.disabled = false;
       if (demoSubmitLabel) demoSubmitLabel.textContent = "Book My Demo";
     };
+
+    const PHONE_ERR_MSG = "Invalid input (Use 10-digit number only)";
+    const bindStrictPhone = (inputEl, errorEl) => {
+      if (!inputEl) return;
+      inputEl.addEventListener("input", () => {
+        const raw = inputEl.value;
+        const clean = raw.replace(/\D/g, "").slice(0, 10);
+        const hadInvalid = /\D/.test(raw);
+        if (inputEl.value !== clean) inputEl.value = clean;
+        if (errorEl) {
+          if (hadInvalid) {
+            errorEl.textContent = PHONE_ERR_MSG;
+            errorEl.style.display = "block";
+          } else if (errorEl.textContent === PHONE_ERR_MSG) {
+            errorEl.textContent = "";
+            errorEl.style.display = "none";
+          }
+        }
+      });
+    };
+    const demoPhoneError = document.getElementById("demoPhoneError");
+    bindStrictPhone(demoContactInput, demoPhoneError);
 
     const openDemoModal = (triggerEl) => {
       if (navLinks?.classList.contains("open")) closeNav(false);
@@ -4464,9 +4614,8 @@
       }
     });
     form.addEventListener("submit", (e) => { e.preventDefault(); form.reset(); form.style.display = "none"; msg.style.display = "block"; });
-    demoForm.addEventListener("submit", async (e) => {
+    demoForm.addEventListener("submit", (e) => {
       e.preventDefault();
-      if (isDemoSubmitting) return;
 
       const name = (demoNameInput?.value || "").trim();
       const phone = (demoContactInput?.value || "").trim();
@@ -4486,8 +4635,20 @@
         return;
       }
       if (!/^\d{10}$/.test(phone)) {
-        showDemoError("Please enter a valid 10-digit contact number.", demoContactInput);
+        if (demoErrorMsg) {
+          demoErrorMsg.textContent = "";
+          demoErrorMsg.style.display = "none";
+        }
+        if (demoPhoneError) {
+          demoPhoneError.textContent = PHONE_ERR_MSG;
+          demoPhoneError.style.display = "block";
+        }
+        demoContactInput?.focus();
         return;
+      }
+      if (demoPhoneError) {
+        demoPhoneError.textContent = "";
+        demoPhoneError.style.display = "none";
       }
       if (!location) {
         showDemoError("Please select your city or Virtual Demo.", demoCitySelect);
@@ -4498,13 +4659,10 @@
         return;
       }
 
-      isDemoSubmitting = true;
       if (demoErrorMsg) {
         demoErrorMsg.textContent = "";
         demoErrorMsg.style.display = "none";
       }
-      if (demoSubmitBtn) demoSubmitBtn.disabled = true;
-      if (demoSubmitLabel) demoSubmitLabel.textContent = "Booking Your Demo...";
 
       const payload = {
         name,
@@ -4514,42 +4672,27 @@
         source: "Product Card Book Demo Modal"
       };
 
-      try {
-        await fetch(DEMO_WEBHOOK_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: {
-            "Content-Type": "text/plain;charset=utf-8"
-          },
-          body: JSON.stringify(payload)
-        });
+      // Show confirmation immediately; send to Google Apps Script in the background
+      demoForm.reset();
+      demoForm.style.display = "none";
+      demoModalCard?.classList.add("is-confirmed");
+      demoModalCard?.setAttribute("aria-labelledby", "demoConfirmedTitle");
+      clearDemoSequence();
+      void demoSentState.offsetWidth;
+      demoSentState.classList.add("is-playing");
+      demoSeqTimer = setTimeout(() => {
+        demoSentState.classList.remove("is-playing");
+        demoSentState.classList.add("is-done");
+        if (demoModal.classList.contains("open")) demoDoneBtn?.focus();
+      }, 2150);
 
-        const rawFirst = name.split(/\s+/)[0] || name;
-        const firstName = rawFirst.charAt(0).toUpperCase() + rawFirst.slice(1);
-        const displayLocation = location === "Other - Virtual Demo" ? "Virtual Demo" : location;
-
-        demoForm.reset();
-        demoForm.style.display = "none";
-        demoModalCard?.classList.add("is-confirmed");
-        demoModalCard?.setAttribute("aria-labelledby", "demoConfirmedTitle");
-        if (demoConfirmName) demoConfirmName.textContent = `Booked for ${firstName}`;
-        if (demoConfirmMeta) demoConfirmMeta.textContent = `${brand} · ${displayLocation} · +91\u00A0${phone}`;
-        clearDemoSequence();
-        void demoSentState.offsetWidth;
-        demoSentState.classList.add("is-playing");
-        demoSeqTimer = setTimeout(() => {
-          demoSentState.classList.remove("is-playing");
-          demoSentState.classList.add("is-done");
-          if (demoModal.classList.contains("open")) demoDoneBtn?.focus();
-        }, 2150);
-      } catch (err) {
-        console.warn("[Product Demo Modal] Submission error:", err);
-        showDemoError("Could not submit your request. Please try again or call 1800 313 7163.");
-      } finally {
-        isDemoSubmitting = false;
-        if (demoSubmitBtn) demoSubmitBtn.disabled = false;
-        if (demoSubmitLabel) demoSubmitLabel.textContent = "Book My Demo";
-      }
+      fetch(DEMO_WEBHOOK_URL, {
+        method: "POST",
+        mode: "no-cors",
+        keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
     });
 
     if (menuToggle && navLinks) {
