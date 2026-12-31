@@ -26,7 +26,7 @@
       --glass: rgba(255, 255, 255, 0.82);
       --radius: 20px;
       --max-w: 1240px;
-      --sticky-h: 45px;
+      --sticky-h: 38px;
     }
 
     * {
@@ -37,6 +37,7 @@
 
     html {
       scroll-behavior: smooth;
+      scroll-padding-bottom: var(--sticky-h);
     }
 
     body {
@@ -102,7 +103,7 @@
     .top-bar {
       position: relative;
       width: 100%;
-      height: 42px;
+      height: 36px;
       background: var(--blue);
       color: var(--white);
       padding: 4px 12px;
@@ -111,7 +112,7 @@
       justify-content: center;
       gap: 4px;
       text-align: center;
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       line-height: 1.25;
       font-weight: 500;
       white-space: nowrap;
@@ -279,13 +280,15 @@
     .hero-media img {
       width: 100%;
       height: auto;
+      max-height: calc(100vh - 184px);
+      max-height: calc(100dvh - 184px);
       display: block;
       object-fit: contain;
     }
 
     /* Compact Stats Strip */
     .stats-strip {
-      padding: 6px 0 0;
+      padding: 4px 0;
       background: var(--off-white);
     }
 
@@ -340,9 +343,10 @@
 
     /* Built for Indian Air */
     #features {
+      height: calc(100vh - var(--sticky-h));
       height: calc(100dvh - var(--sticky-h));
       min-height: 0;
-      padding: 12px 0 12px;
+      padding: 10px 0;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -515,29 +519,30 @@
 
     /* Our Products */
     #products {
+      min-height: calc(100vh - var(--sticky-h));
       min-height: calc(100dvh - var(--sticky-h));
-      padding: 28px 0 32px;
+      padding: 16px 0 20px;
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
 
     #products .section-head {
-      margin-bottom: 24px;
+      margin-bottom: 14px;
     }
 
     .product-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
+      gap: 18px;
       align-items: stretch;
     }
 
     .product-card {
-      padding: 20px;
+      padding: 14px 16px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
       transition: transform 0.22s ease, box-shadow 0.22s ease;
     }
 
@@ -548,12 +553,12 @@
 
     .product-media {
       width: 100%;
-      height: clamp(240px, 42dvh, 360px);
+      height: clamp(190px, 34dvh, 300px);
       border-radius: 12px;
       overflow: hidden;
       background: var(--white);
       border: 1px solid var(--border);
-      padding: 22px;
+      padding: 16px;
     }
 
     .product-media img {
@@ -1001,9 +1006,10 @@
     #hepa-filtration {
       display: flex;
       flex-direction: column;
+      height: calc(100vh - var(--sticky-h));
       height: calc(100dvh - var(--sticky-h));
       width: 100%;
-      padding: 12px 0 0;
+      padding: 10px 0 6px;
       margin: 0;
       overflow: hidden;
       background: var(--white);
@@ -1021,37 +1027,38 @@
       height: 100%;
       flex: 1;
       min-height: 0;
-      object-fit: cover;
+      object-fit: contain;
       object-position: center;
       margin: 0;
     }
 
     /* Why Levoit Bento */
     #why-levoit {
+      min-height: calc(100vh - var(--sticky-h));
       min-height: calc(100dvh - var(--sticky-h));
-      padding: 18px 0 22px;
+      padding: 12px 0 14px;
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
 
     #why-levoit .section-head {
-      margin-bottom: 24px;
+      margin-bottom: 14px;
     }
 
     .why-bento {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
+      gap: 12px;
     }
 
     .why-card {
-      padding: 20px;
-      min-height: clamp(148px, 19dvh, 178px);
+      padding: 14px 16px;
+      min-height: clamp(120px, 16dvh, 162px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
@@ -1105,7 +1112,7 @@
     }
 
     #spotlight .section-head {
-      margin-bottom: 20px;
+      margin-bottom: 12px;
     }
 
     .spotlight-stack {
@@ -1114,8 +1121,9 @@
     }
 
     .spotlight-slide {
+      min-height: calc(100vh - var(--sticky-h));
       min-height: calc(100dvh - var(--sticky-h));
-      padding: 8px 0 18px;
+      padding: 10px 0 14px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -1125,14 +1133,16 @@
     .spotlight-card {
       background: var(--white);
       display: grid;
-      grid-template-columns: 1fr 1.15fr;
+      grid-template-columns: minmax(0, min(46%, calc(100vh - 150px))) minmax(0, 1fr);
+      grid-template-columns: minmax(0, min(46%, calc(100dvh - 150px))) minmax(0, 1fr);
       align-items: center;
       width: calc(100% - 38px);
       margin: 0 auto;
     }
 
     .spotlight-card-reverse {
-      grid-template-columns: 1.15fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, min(46%, calc(100vh - 150px)));
+      grid-template-columns: minmax(0, 1fr) minmax(0, min(46%, calc(100dvh - 150px)));
       align-items: center;
     }
 
@@ -1150,23 +1160,23 @@
       aspect-ratio: 1 / 1;
       width: 100%;
       height: auto;
-      background: var(--off-white);
+      background: var(--white);
       overflow: hidden;
     }
 
     .spotlight-media img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       object-position: center;
     }
 
     .spotlight-body {
-      padding: 28px 34px;
+      padding: 20px 26px;
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 18px;
+      gap: 12px;
     }
 
     .spotlight-copy {
@@ -1201,7 +1211,7 @@
     }
 
     .spec-pill {
-      padding: 13px 15px;
+      padding: 10px 12px;
       border-radius: 12px;
       background: var(--off-white);
       border: 1px solid var(--border);
@@ -1245,7 +1255,7 @@
 
     /* Comparison Table */
     #compare {
-      padding: 57px 0 0;
+      padding: 24px 0 16px;
     }
 
     #compare .comparison-grid {
@@ -1414,7 +1424,7 @@
       }
 
       #compare .product-image {
-        max-height: 58dvh;
+        max-height: 52dvh;
         object-fit: contain;
       }
     }
@@ -1438,15 +1448,16 @@
 
     /* Levoit Stories */
     #stories {
+      min-height: calc(100vh - var(--sticky-h));
       min-height: calc(100dvh - var(--sticky-h));
-      padding: 24px 0 28px;
+      padding: 28px 0 18px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
     }
 
     #stories .section-head {
-      margin-bottom: 24px;
+      margin-bottom: 18px;
     }
 
     .stories-track {
@@ -1472,7 +1483,7 @@
 
     .story-media {
       aspect-ratio: auto;
-      height: clamp(360px, 64dvh, 560px);
+      height: clamp(320px, 66dvh, 560px);
       background: var(--off-white);
       overflow: hidden;
     }
@@ -1539,6 +1550,16 @@
     }
 
     /* FAQs */
+    @media (min-width: 601px) {
+      #faqs {
+        padding-top: 32px;
+      }
+
+      #faqs .section-head {
+        margin-bottom: 14px;
+      }
+    }
+
     .faq-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -1616,9 +1637,10 @@
       display: flex;
       flex-direction: column;
       width: 100%;
+      height: calc(100vh - var(--sticky-h));
       height: calc(100dvh - var(--sticky-h));
-      padding: 0;
-      margin: -7px 0 0;
+      padding: 10px 0 0;
+      margin: 0;
       overflow: hidden;
       background: var(--white);
       scroll-snap-align: start;
@@ -1643,8 +1665,8 @@
       display: block;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      object-position: center bottom;
+      object-fit: contain;
+      object-position: center;
     }
 
     @media (max-width: 600px) {
@@ -1800,7 +1822,7 @@
       right: 0;
       bottom: 0;
       z-index: 150;
-      height: 45px;
+      height: 38px;
       background: rgba(132, 167, 227, 0.94);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
@@ -1810,8 +1832,8 @@
       justify-content: center;
       gap: 4px;
       text-align: center;
-      padding: 5px 12px;
-      font-size: 0.84rem;
+      padding: 4px 12px;
+      font-size: 0.8rem;
       line-height: 1.25;
       font-weight: 600;
       white-space: nowrap;
@@ -3087,31 +3109,24 @@
       }
 
       .product-grid {
-        display: flex;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        scroll-behavior: smooth;
-        gap: 12px;
-        padding-bottom: 4px;
-        scrollbar-width: none;
-      }
-
-      .product-grid::-webkit-scrollbar {
-        display: none;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding-bottom: 0;
       }
 
       #products {
         min-height: 0;
-        padding: 10px 0 14px;
+        padding: 12px 0 16px;
       }
 
       #products .section-head {
-        margin-bottom: 10px;
+        margin-bottom: 12px;
       }
 
       .product-card {
-        flex: 0 0 84%;
-        scroll-snap-align: start;
+        flex: none;
+        width: 100%;
         padding: 14px;
         gap: 10px;
       }
@@ -3326,7 +3341,7 @@
 
       #stories {
         min-height: 0;
-        padding: 12px 0 14px;
+        padding: 22px 0 14px;
       }
 
       #stories .section-head {
@@ -3682,26 +3697,6 @@
             </div>
           </div>
         </article>
-      </div>
-
-      <div class="swipe-controls" aria-label="Product carousel controls">
-        <button type="button" class="swipe-arrow" id="productsPrevBtn" aria-label="Previous product">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="15 18 9 12 15 6" />
-          </svg>
-        </button>
-        <div id="productsCarouselDots" class="carousel-dots" role="group" aria-label="Products pagination">
-          <button type="button" class="dot active" aria-label="Show product 1 of 3" aria-pressed="true"></button>
-          <button type="button" class="dot" aria-label="Show product 2 of 3" aria-pressed="false"></button>
-          <button type="button" class="dot" aria-label="Show product 3 of 3" aria-pressed="false"></button>
-        </div>
-        <button type="button" class="swipe-arrow" id="productsNextBtn" aria-label="Next product">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <polyline points="9 18 15 12 9 6" />
-          </svg>
-        </button>
       </div>
     </div>
   </section>
@@ -4652,14 +4647,6 @@
       dotsContainer: document.getElementById("storiesCarouselDots"),
       prevBtn: document.getElementById("storiesPrevBtn"),
       nextBtn: document.getElementById("storiesNextBtn")
-    });
-
-    initSwipeCarousel({
-      track: document.querySelector("#products .product-grid"),
-      itemSelector: ".product-card",
-      dotsContainer: document.getElementById("productsCarouselDots"),
-      prevBtn: document.getElementById("productsPrevBtn"),
-      nextBtn: document.getElementById("productsNextBtn")
     });
 
     const benefitsTrack = document.getElementById("bentoBenefits");
