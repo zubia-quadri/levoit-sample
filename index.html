@@ -575,12 +575,26 @@
       object-fit: contain;
     }
 
+    .product-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      text-align: center;
+    }
+
     .product-info h3 {
       font-size: clamp(1.2rem, 1.5vw, 1.32rem);
       font-weight: 700;
       letter-spacing: -0.015em;
       line-height: 1.2;
       text-align: center;
+    }
+
+    .product-coverage {
+      font-size: clamp(0.76rem, 0.92vw, 0.84rem);
+      line-height: 1.3;
+      color: var(--muted);
+      font-weight: 500;
     }
 
     .price-grid {
@@ -2614,34 +2628,6 @@
       transform: translateY(8px);
     }
 
-    #demoMsg.cal-msg {
-      display: grid;
-      gap: 3px;
-      width: 100%;
-      margin: 0;
-      padding: 11px 14px;
-      border-radius: 12px;
-      background: #F4F7FB;
-      border: 1px solid rgba(43, 95, 217, 0.14);
-      font-size: 0.86rem;
-      line-height: 1.45;
-      color: var(--muted);
-      font-weight: 500;
-      opacity: 0;
-      transform: translateY(8px);
-    }
-
-    .cal-detail-name {
-      color: #1F2937;
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-
-    .cal-detail-meta {
-      color: var(--muted);
-      font-size: 0.84rem;
-    }
-
     .cal-done-btn {
       width: 100%;
       height: 42px;
@@ -2696,17 +2682,12 @@
       animation: calTextIn 0.32s ease-out 1.65s forwards;
     }
 
-    .cal-confirm.is-playing #demoMsg.cal-msg {
-      animation: calTextIn 0.32s ease-out 1.75s forwards;
-    }
-
     .cal-confirm.is-playing .cal-done-btn {
       animation: calTextIn 0.3s ease-out 1.82s forwards;
     }
 
     .cal-confirm.is-done .cal-body,
     .cal-confirm.is-done .cal-title,
-    .cal-confirm.is-done #demoMsg.cal-msg,
     .cal-confirm.is-done .cal-done-btn {
       opacity: 1;
       transform: none;
@@ -3534,7 +3515,6 @@
 
       .cal-confirm.is-playing .cal-body,
       .cal-confirm.is-playing .cal-title,
-      .cal-confirm.is-playing #demoMsg.cal-msg,
       .cal-confirm.is-playing .cal-done-btn {
         opacity: 1;
         transform: none;
@@ -3659,8 +3639,8 @@
         <div class="bento-right">
           <article class="glass-card feature-card">
             <div class="bento-media">
-              <img src="images/hero/build2.webp" alt="Indoor air quality monitoring" width="1000" height="563"
-                loading="lazy" decoding="async" />
+              <img src="images/hero/build2.webp" alt="Levoit Core 300 icon-only touch control panel" width="1000"
+                height="563" loading="lazy" decoding="async" />
             </div>
             <div class="card-overlay">
               <div class="feature-head">
@@ -3711,12 +3691,12 @@
 
           <div class="glass-card benefit-card">
             <div class="benefit-media">
-              <img src="images/hero/build6.webp" alt="Home AQI and easy control" width="1000" height="750"
-                loading="lazy" decoding="async" />
+              <img src="images/hero/build6.webp" alt="Easy plug and play setup for Levoit air purifier" width="1000"
+                height="750" loading="lazy" decoding="async" />
             </div>
             <div class="card-overlay">
               <span class="benefit-stat">Plug &amp; Play</span>
-              <h3>Live AQI &amp; easy setup</h3>
+              <h3>Simple plug &amp; play setup</h3>
             </div>
           </div>
         </div>
@@ -3733,10 +3713,11 @@
 
       <div class="product-grid">
         <article class="glass-card product-card">
-          <div class="product-media"><img src="https://m.media-amazon.com/images/I/61qe7hzT8SL._SL250_.jpg"
-              alt="Levoit Core Mini" loading="lazy" decoding="async" /></div>
+          <div class="product-media"><img src="images/hero/coremini-prodcard.png" alt="Levoit Core Mini" loading="lazy"
+              decoding="async" /></div>
           <div class="product-info">
             <h3>Core Mini</h3>
+            <p class="product-coverage">Covers up to 183 sq. ft.</p>
           </div>
           <div class="price-grid">
             <div class="price-item"><span class="price-label">MRP</span><span class="price-mrp">₹7,999*</span></div>
@@ -3757,11 +3738,11 @@
         </article>
 
         <article class="glass-card product-card">
-          <div class="product-media"><img
-              src="https://levoitindia.in/images/products/levoit-300/Core-300-Main.jpg?ver=1" alt="Levoit Core 300"
-              loading="lazy" decoding="async" /></div>
+          <div class="product-media"><img src="images/hero/core300-prodcard.png" alt="Levoit Core 300" loading="lazy"
+              decoding="async" /></div>
           <div class="product-info">
             <h3>Core 300</h3>
+            <p class="product-coverage">Covers up to 222 sq. ft.</p>
           </div>
           <div class="price-grid">
             <div class="price-item"><span class="price-label">MRP</span><span class="price-mrp">₹13,999*</span></div>
@@ -4194,15 +4175,18 @@
           <div class="footer-contact-list">
             <a href="tel:18003137163" class="footer-contact-item">
               <span class="social-btn" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <path
+                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
                 </svg>
               </span>
               <span><span class="fc-label">Toll-Free:</span> 1800 313 7163</span>
             </a>
             <a href="mailto:support@levoitindia.in" class="footer-contact-item">
               <span class="social-btn" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round">
                   <rect width="20" height="16" x="2" y="4" rx="2" />
                   <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
                 </svg>
@@ -4229,14 +4213,16 @@
           </ul>
           <div class="social-row">
             <a href="#" class="social-btn" aria-label="Instagram" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
                 <rect x="2" y="2" width="20" height="20" rx="5" />
                 <circle cx="12" cy="12" r="4" />
                 <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
               </svg>
             </a>
             <a href="#" class="social-btn" aria-label="YouTube" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true">
                 <rect x="2" y="5" width="20" height="14" rx="4" />
                 <polygon points="10 9 16 12 10 15 10 9" fill="currentColor" stroke="none" />
               </svg>
@@ -4245,7 +4231,8 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <div>&copy; <a href="https://frootleindia.com/" target="_blank" rel="noopener noreferrer">Frootle India Pvt Ltd</a></div>
+        <div>&copy; <a href="https://frootleindia.com/" target="_blank" rel="noopener noreferrer">Frootle India Pvt
+            Ltd</a></div>
       </div>
     </div>
   </footer>
@@ -4692,7 +4679,7 @@
         keepalive: true,
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(payload)
-      }).catch(() => {});
+      }).catch(() => { });
     });
 
     if (menuToggle && navLinks) {
